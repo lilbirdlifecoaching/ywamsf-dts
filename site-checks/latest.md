@@ -1,6 +1,6 @@
 # Site check: all good
 
-https://ywamsanfrancisco.org/ · Nov 27, 2026, 2:06 PM (San Francisco time)
+https://ywamsanfrancisco.org/ · Nov 30, 2026, 10:40 AM (San Francisco time)
 
 ## Repository
 - ✅ **Code:** the admin page's code is valid
@@ -29,7 +29,7 @@ https://ywamsanfrancisco.org/ · Nov 27, 2026, 2:06 PM (San Francisco time)
 - ✅ **Security:** service refuses other websites (CORS)
 - ✅ **Security:** wrong passwords are refused
 - ✅ **Blog:** blog reactions are working
-- ✅ **Domain:** security certificate valid for 86 more days
+- ✅ **Domain:** security certificate valid for 83 more days
 - ✅ **Security:** http:// sends visitors to https://
 - ✅ **Domain:** www.ywamsanfrancisco.org goes to ywamsanfrancisco.org
 - ✅ **Domain:** ywamsanfrancisco.com forwards to the site
@@ -39,4 +39,4 @@ https://ywamsanfrancisco.org/ · Nov 27, 2026, 2:06 PM (San Francisco time)
 - ✅ **Email:** SPF email record present
 - ✅ **Email:** Resend email record (DKIM) in place
 
-Run: https://github.com/lilbirdlifecoaching/ywamsf-dts/actions/runs/46074381716
+Run: https://github.com/lilbirdlifecoaching/ywamsf-dts/actions/runs/46486570311
