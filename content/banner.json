@@ -1,21 +1,41 @@
 {
   "items": [
     {
-      "text": "🎄 Tis' the season!   <strong>GIVING TUESDAY IS HERE!</strong> 🎁 Help us spread the love in SF. 🎄",
-      "link_text": "→ Give Here! ←",
-      "link_url": "https://ywamsanfrancisco.org/give/",
-      "from_date": "",
+      "text": "<strong>🎄 Tis' the season! Giving Tuesday is TOMORROW! 🎁 Give <strong>early</strong> to provide a night of Winter Weather Relief for neighbors in San Francisco! ☔️</strong>",
+      "link_text": "Give Early!",
+      "link_url": "https://bit.ly/ywamsfgivingtuesday2026",
+      "from_date": "2026-11-30",
+      "from_part": "morning",
+      "to_date": "2026-11-30",
+      "to_part": "evening",
+      "off": false
+    },
+    {
+      "text": "<strong>GIVING TUESDAY IS HERE!! 🎉 Give today to provide a night of Winter Weather Relief for neighbors in San Francisco! ☔️</strong>",
+      "link_text": "→ Give Today! ←",
+      "link_url": "https://bit.ly/ywamsfgivingtuesday2026",
+      "from_date": "2026-12-01",
+      "from_part": "",
+      "to_date": "2026-12-01",
+      "to_part": "evening",
+      "off": false
+    },
+    {
+      "text": "<strong>It's not too late to share the love <strong>for</strong> <strong>Giving Tuesday 2026!</strong> <strong>☔️ Give before <em>midnight tonight</em> <strong>to <strong>make</strong> your gift count!</strong></strong></strong>",
+      "link_text": "Give here!",
+      "link_url": "https://bit.ly/ywamsfgivingtuesday2026",
+      "from_date": "2026-12-02",
       "from_part": "",
       "to_date": "2026-12-02",
-      "to_part": "morning",
+      "to_part": "evening",
       "off": false
     },
     {
       "text": "🎉  Help us hit our End of Year Goal! ✨ ",
       "link_text": "→ Give Here! ←",
       "link_url": "https://ywamsanfrancisco.org/give/",
-      "from_date": "2026-12-02",
-      "from_part": "afternoon",
+      "from_date": "2026-12-03",
+      "from_part": "",
       "to_date": "2026-12-31",
       "to_part": "evening",
       "off": false
