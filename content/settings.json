@@ -26,5 +26,6 @@
   ],
   "analytics_cloudflare_token": "4ef05628938e46c685404dea6bdc1ca2",
   "analytics_ga4_id": "G-6285857WPH",
-  "finance_email": "finance@ywamsanfrancisco.org"
+  "finance_email": "finance@ywamsanfrancisco.org",
+  "show_dts_forms_note": true
 }

@@ -1072,8 +1072,33 @@ DTS_RES = f'''<section class="pad deeper" id="go-deeper"><div class="wrap">
   <p class="deeper-foot rv"><a href="../about/resources/">See the full resource library →</a></p>
 </div></section>'''
 # ---------------------------------------------------------------- DTS APPLY + INQUIRE (FormAssembly forms, embedded)
-def form_page(kick, h1, lede, prep, form_url, title, alt_link, h, help_email=None):
+# While the team finishes the online DTS forms (Nov 30 2026), the application and inquiry pages show an "email us for now" box
+# instead of the form. Admin → Show or hide sections → "DTS application and inquiry: email us for now" (settings.json
+# show_dts_forms_note); turn it off and the forms come back.
+DTS_FORMS_NOTE = bool(S.get('show_dts_forms_note'))
+def email_note(kind, include):
+    from urllib.parse import quote
+    subj = 'DTS ' + kind + (' (' + NX['_s'].strftime('%B ') + str(NX['_s'].year) + ' school)' if NX else '')
+    body = 'Hi DTS team,\n\n' + ''.join(x + ': \n' for x in include) + '\nThanks!'
+    href = 'mailto:%s?subject=%s&body=%s' % (DEMAIL, quote(subj), quote(body))
+    return f'''<div class="form-note rv"><span class="kick">For now, email us</span>
+    <h2>Our online {kind.lower()} form is being updated.</h2>
+    <p>Until it’s ready, please email <a href="mailto:{DEMAIL}">{DEMAIL}</a> and a DTS staff member will reply. It helps to include:</p>
+    <ul>{''.join('<li>' + x + '</li>' for x in include)}</ul>
+    <p><a class="btn" href="{esc(href)}">Email the DTS team</a></p>
+    <p class="form-note-small">Prefer to talk? Call <a href="{TEL}">{PHONE}</a>.</p></div>'''
+def form_page(kick, h1, lede, prep, form_url, title, alt_link, h, help_email=None, note=None):
     help_email = help_email or DEMAIL
+    if note:
+        return f'''
+<section class="pad formpage"><div class="wrap form-grid">
+  <aside class="form-side rv">
+    <span class="kick">{kick}</span><h1>{h1}</h1><p class="lede">{lede}</p>
+    <p class="form-alt">{alt_link}</p>
+  </aside>
+  <div class="form-frame">{note}</div>
+</div></section>
+'''
     return f'''
 <section class="pad formpage"><div class="wrap form-grid">
   <aside class="form-side rv">
@@ -1096,11 +1121,13 @@ APPLY_PREP = '''<div class="prep"><b>Before you start</b><ul>
 </ul></div>'''
 applyp = form_page('DTS · Application' + ((' · ' + drange(NX['_s'], NX['_e'])) if NX else ''), 'Apply for the <em>DTS</em>',
     ('Applications are open for the ' + NX['_s'].strftime('%B ') + str(NX['_s'].year) + ' school' + (', with ' + SPOTS_TXT + '.' if SPOTS_TXT else '.')) if NX else 'Applications for the next school open soon.',
-    APPLY_PREP, DTS_APPLICATION_FORM, 'YWAM San Francisco DTS application', 'Not ready to apply yet? <a href="../inquire/">Send us an inquiry</a> and a DTS staff member will be in touch.', 2400)
+    APPLY_PREP, DTS_APPLICATION_FORM, 'YWAM San Francisco DTS application', 'Not ready to apply yet? <a href="../inquire/">Send us an inquiry</a> and a DTS staff member will be in touch.', 2400,
+    note=email_note('Application', ['Your name, phone number and where you live', 'Which school you’d like to join', 'A little about yourself and why you want to do a DTS']) if DTS_FORMS_NOTE else None)
 inquirep = form_page('DTS · Inquiry', 'Curious about the <em>DTS?</em>',
     'Tell us a little about you and a DTS staff member will be in touch to answer your questions. This isn’t the application.',
     '<div class="prep"><b>Takes about a minute</b><ul><li>Name, email, phone and where you are in the world.</li><li>Which school you’re interested in.</li></ul></div>',
-    DTS_INQUIRY_FORM, 'YWAM San Francisco DTS inquiry', 'Ready to apply? <a href="../apply/">Start your application</a>.', 1150)
+    DTS_INQUIRY_FORM, 'YWAM San Francisco DTS inquiry', 'Ready to apply? <a href="../apply/">Start your application</a>.', 1150,
+    note=email_note('Inquiry', ['Your name, phone number and where you are in the world', 'Which school you’re interested in', 'Any questions you have']) if DTS_FORMS_NOTE else None)
 NEWSLETTER_FORM = 'https://www.tfaforms.com/4947313'
 newsp = form_page('Newsletter', 'Stay close to <em>Ellis Street.</em>',
     'Sign up for our newsletters, event invites and ministry updates: stories from the Tenderloin and ways to pray, serve and give.',
