@@ -341,7 +341,9 @@ assets/uploads/blog-dts-25--1--30f5fb.png
 assets/uploads/blog-dts-25-51516b.jpg
 assets/uploads/blog-dts-25-post--1200-x-630-px--304d09.png
 assets/uploads/blog-dts-j1--1--c44473.png
+assets/uploads/blog-dts-j1-2028.png
 assets/uploads/blog-dts27-1-6-x-4-in-625acf.png
+assets/uploads/blog-dts28-6-x-4-in.png
 assets/uploads/blog-e126a994-c4c0-4e09-9c6b-2eac58cb23e9-4826ac.jpg
 assets/uploads/blog-fb_img_1548975162315--1--a2a067.jpg
 assets/uploads/blog-fullsizerender-1-614fb7.jpeg
@@ -468,8 +470,8 @@ assets/uploads/w600/blog-dts-10-83435d.webp
 assets/uploads/w600/blog-dts-25--1--30f5fb.webp
 assets/uploads/w600/blog-dts-25-51516b.webp
 assets/uploads/w600/blog-dts-25-post--1200-x-630-px--304d09.webp
-assets/uploads/w600/blog-dts-j1--1--c44473.webp
-assets/uploads/w600/blog-dts27-1-6-x-4-in-625acf.webp
+assets/uploads/w600/blog-dts-j1-2028.webp
+assets/uploads/w600/blog-dts28-6-x-4-in.webp
 assets/uploads/w600/blog-e126a994-c4c0-4e09-9c6b-2eac58cb23e9-4826ac.webp
 assets/uploads/w600/blog-fb_img_1548975162315--1--a2a067.webp
 assets/uploads/w600/blog-fullsizerender-1-614fb7.webp
@@ -557,8 +559,8 @@ assets/uploads/w960/blog-dts-10-83435d.webp
 assets/uploads/w960/blog-dts-25--1--30f5fb.webp
 assets/uploads/w960/blog-dts-25-51516b.webp
 assets/uploads/w960/blog-dts-25-post--1200-x-630-px--304d09.webp
-assets/uploads/w960/blog-dts-j1--1--c44473.webp
-assets/uploads/w960/blog-dts27-1-6-x-4-in-625acf.webp
+assets/uploads/w960/blog-dts-j1-2028.webp
+assets/uploads/w960/blog-dts28-6-x-4-in.webp
 assets/uploads/w960/blog-e126a994-c4c0-4e09-9c6b-2eac58cb23e9-4826ac.webp
 assets/uploads/w960/blog-fullsizerender-1-614fb7.webp
 assets/uploads/w960/blog-fullsizerender-2e820b.webp
@@ -648,8 +650,8 @@ assets/uploads/wfull/blog-dts-10-83435d.webp
 assets/uploads/wfull/blog-dts-25--1--30f5fb.webp
 assets/uploads/wfull/blog-dts-25-51516b.webp
 assets/uploads/wfull/blog-dts-25-post--1200-x-630-px--304d09.webp
-assets/uploads/wfull/blog-dts-j1--1--c44473.webp
-assets/uploads/wfull/blog-dts27-1-6-x-4-in-625acf.webp
+assets/uploads/wfull/blog-dts-j1-2028.webp
+assets/uploads/wfull/blog-dts28-6-x-4-in.webp
 assets/uploads/wfull/blog-e126a994-c4c0-4e09-9c6b-2eac58cb23e9-4826ac.webp
 assets/uploads/wfull/blog-fb_img_1548975162315--1--a2a067.webp
 assets/uploads/wfull/blog-fullsizerender-1-614fb7.webp
