@@ -1,35 +1,32 @@
 {
  "site": "https://ywamsanfrancisco.org/",
- "at": "2026-11-24T05:05:57.804Z",
- "avg": 92,
+ "at": "2026-12-01T03:15:45.461Z",
+ "avg": 86,
  "rows": [
   {
    "page": "/",
-   "score": 84,
-   "lcp": 2781.258,
-   "cls": 0,
-   "tbt": 436.5,
-   "fcp": 1655.702,
-   "bytes": 3544974,
+   "score": 87,
+   "lcp": 3126.9461,
+   "cls": 0.007091858417505654,
+   "tbt": 49.5,
+   "fcp": 3126.9461,
+   "bytes": 3073114,
    "lcpEl": "",
    "big": [
-    "/assets/sq/59379308927b63f7.png 528 KB",
     "/assets/uploads/ig-02.jpg 203 KB",
-    "/assets/img/hero-ellis-1250.jpg 181 KB"
+    "/assets/img/hero-ellis-1250.jpg 181 KB",
+    "/assets/uploads/ig-06.jpg 180 KB"
    ],
-   "tips": [
-    "Defer offscreen images (~980ms)",
-    "Serve images in next-gen formats (~490ms)"
-   ]
+   "tips": []
   },
   {
    "page": "/about/",
-   "score": 93,
-   "lcp": 1959.5511000000006,
-   "cls": 0.1337816336645585,
-   "tbt": 94.99739999999974,
-   "fcp": 1538.9878000000003,
-   "bytes": 362304,
+   "score": 88,
+   "lcp": 2884.0881999999997,
+   "cls": 0.07978152164147256,
+   "tbt": 65.5,
+   "fcp": 2884.0881999999997,
+   "bytes": 363335,
    "lcpEl": "",
    "big": [
     "https://www.googletagmanager.com/gtag/js 180 KB",
@@ -40,12 +37,12 @@
   },
   {
    "page": "/about/people/",
-   "score": 89,
-   "lcp": 3652.2911,
-   "cls": 0.0003369717933995712,
-   "tbt": 82.5,
-   "fcp": 1582.0801000000001,
-   "bytes": 789910,
+   "score": 85,
+   "lcp": 3557.1126000000004,
+   "cls": 0.00515595921107023,
+   "tbt": 65,
+   "fcp": 2834.07625,
+   "bytes": 791133,
    "lcpEl": "",
    "big": [
     "https://www.googletagmanager.com/gtag/js 180 KB",
@@ -59,31 +56,31 @@
   },
   {
    "page": "/about/news/",
-   "score": 78,
-   "lcp": 5672.760450000001,
-   "cls": 0.001460211104731475,
-   "tbt": 92.5,
-   "fcp": 1576.8505999999998,
-   "bytes": 1269913,
+   "score": 77,
+   "lcp": 5648.6413,
+   "cls": 0.07978152164147256,
+   "tbt": 62,
+   "fcp": 1612.7936,
+   "bytes": 1187056,
    "lcpEl": "",
    "big": [
-    "/assets/sq/wfull/b9c60277793b6652.webp 271 KB",
+    "/assets/sq/w960/b9c60277793b6652.webp 190 KB",
     "https://www.googletagmanager.com/gtag/js 180 KB",
     "/assets/sq/w960/a1e72c79caf8d489.webp 171 KB"
    ],
    "tips": [
-    "Properly size images (~900ms)",
+    "Properly size images (~450ms)",
     "Reduce unused CSS (~300ms)"
    ]
   },
   {
    "page": "/about/resources/",
-   "score": 98,
-   "lcp": 1809.7135000000003,
-   "cls": 0.02464271060826093,
-   "tbt": 94,
-   "fcp": 1538.8866999999998,
-   "bytes": 361237,
+   "score": 89,
+   "lcp": 3031.095149999999,
+   "cls": 0.01512843006751999,
+   "tbt": 62,
+   "fcp": 2881.0936500000003,
+   "bytes": 362363,
    "lcpEl": "",
    "big": [
     "https://www.googletagmanager.com/gtag/js 180 KB",
@@ -94,16 +91,16 @@
   },
   {
    "page": "/blog/",
-   "score": 85,
-   "lcp": 4175.71475,
-   "cls": 0.003457260013856901,
-   "tbt": 72.5,
-   "fcp": 1581.1787,
-   "bytes": 939897,
+   "score": 77,
+   "lcp": 4554.2143,
+   "cls": 0.0827295686305339,
+   "tbt": 49,
+   "fcp": 2992.9071000000004,
+   "bytes": 914470,
    "lcpEl": "",
    "big": [
     "https://www.googletagmanager.com/gtag/js 180 KB",
-    "/assets/uploads/wfull/blog-dts-j1--1--c44473.webp 156 KB",
+    "/assets/uploads/w960/blog-dts-j1-2028.webp 126 KB",
     "/assets/uploads/w960/blog-img_0465-f506c8.webp 121 KB"
    ],
    "tips": [
@@ -113,31 +110,28 @@
   },
   {
    "page": "/blog/2026/1/19/church-that-shows-up/",
-   "score": 94,
-   "lcp": 2935.7849999999994,
-   "cls": 0.0002069418074602075,
-   "tbt": 71,
-   "fcp": 1541.757,
-   "bytes": 694948,
+   "score": 84,
+   "lcp": 3489.5533000000005,
+   "cls": 0.1051623636879225,
+   "tbt": 49.5,
+   "fcp": 2732.1874,
+   "bytes": 697022,
    "lcpEl": "",
    "big": [
     "https://www.googletagmanager.com/gtag/js 180 KB",
     "/assets/uploads/w960/blog-img_0465-f506c8.webp 121 KB",
-    "/assets/uploads/w960/blog-dts27-1-6-x-4-in-625acf.webp 102 KB"
+    "/assets/uploads/w960/blog-dts28-6-x-4-in.webp 102 KB"
    ],
-   "tips": [
-    "Reduce unused CSS (~300ms)",
-    "Properly size images (~300ms)"
-   ]
+   "tips": []
   },
   {
    "page": "/contact/",
    "score": 84,
-   "lcp": 3759.9393999999998,
-   "cls": 0.11179255528101047,
-   "tbt": 93.5,
-   "fcp": 1540.3547999999998,
-   "bytes": 978312,
+   "lcp": 3394.9303,
+   "cls": 0.1069480419136691,
+   "tbt": 61.5,
+   "fcp": 2882.0192000000006,
+   "bytes": 977663,
    "lcpEl": "",
    "big": [
     "https://www.googletagmanager.com/gtag/js 180 KB",
@@ -150,12 +144,12 @@
   },
   {
    "page": "/dts/",
-   "score": 98,
-   "lcp": 1960.6658000000002,
-   "cls": 0.001683362052494386,
-   "tbt": 68.5,
-   "fcp": 1540.3181999999997,
-   "bytes": 1170373,
+   "score": 91,
+   "lcp": 3216.0594,
+   "cls": 0.0827295686305339,
+   "tbt": 59,
+   "fcp": 1674.1462,
+   "bytes": 1171407,
    "lcpEl": "",
    "big": [
     "/assets/img/w960/dts-dinner-7.webp 203 KB",
@@ -166,60 +160,62 @@
   },
   {
    "page": "/dts/apply/",
-   "score": 99,
-   "lcp": 1672.5451,
-   "cls": 0.017429429325854846,
-   "tbt": 70.5,
-   "fcp": 1539.2029,
-   "bytes": 1214815,
+   "score": 97,
+   "lcp": 1974.9865,
+   "cls": 0.07978152164147256,
+   "tbt": 44,
+   "fcp": 1540.017,
+   "bytes": 343721,
    "lcpEl": "",
    "big": [
-    "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js 353 KB",
     "https://www.googletagmanager.com/gtag/js 180 KB",
-    "https://www.googletagmanager.com/gtm.js 126 KB"
+    "/assets/site5.css 40 KB",
+    "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2 35 KB"
    ],
    "tips": []
   },
   {
    "page": "/dts/inquire/",
-   "score": 99,
-   "lcp": 1673.4658999999997,
-   "cls": 0.0011293170162250646,
-   "tbt": 77.5,
-   "fcp": 1542.5055,
-   "bytes": 1221060,
+   "score": 90,
+   "lcp": 2729.2163,
+   "cls": 0.07978152164147256,
+   "tbt": 47.5,
+   "fcp": 2729.2163,
+   "bytes": 343551,
    "lcpEl": "",
    "big": [
-    "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js 353 KB",
     "https://www.googletagmanager.com/gtag/js 180 KB",
-    "https://www.googletagmanager.com/gtm.js 125 KB"
+    "/assets/site5.css 40 KB",
+    "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2 35 KB"
    ],
    "tips": []
   },
   {
    "page": "/ellis-room/",
-   "score": 98,
-   "lcp": 2010.4623000000001,
-   "cls": 0.0013985719169043824,
-   "tbt": 67.5,
-   "fcp": 1589.6536999999998,
-   "bytes": 1029269,
+   "score": 84,
+   "lcp": 4160.135399999999,
+   "cls": 0.0891460553322503,
+   "tbt": 50,
+   "fcp": 1616.4588999999996,
+   "bytes": 1030260,
    "lcpEl": "",
    "big": [
     "https://www.googletagmanager.com/gtag/js 180 KB",
     "/assets/sq/w960/a1e72c79caf8d489.webp 171 KB",
     "/assets/sq/w960/cf1257c88cc08cb7.webp 149 KB"
    ],
-   "tips": []
+   "tips": [
+    "Reduce unused CSS (~300ms)"
+   ]
   },
   {
    "page": "/give/",
-   "score": 95,
-   "lcp": 2709.4999999999995,
-   "cls": 0.0005672560744886164,
-   "tbt": 69,
-   "fcp": 1630.8607999999997,
-   "bytes": 647652,
+   "score": 89,
+   "lcp": 3457.840599999999,
+   "cls": 0.08336982058920336,
+   "tbt": 47.5,
+   "fcp": 1522.1716000000001,
+   "bytes": 654427,
    "lcpEl": "",
    "big": [
     "https://www.googletagmanager.com/gtag/js 180 KB",
@@ -227,65 +223,73 @@
     "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/fonts/fontawesome-webfont.woff2 76 KB"
    ],
    "tips": [
-    "Properly size images (~450ms)"
+    "Properly size images (~600ms)",
+    "Reduce unused CSS (~300ms)"
    ]
   },
   {
    "page": "/join-staff/",
-   "score": 90,
-   "lcp": 3459.6301000000003,
-   "cls": 0.0281453756413892,
-   "tbt": 72.5,
-   "fcp": 1539.2987999999998,
-   "bytes": 868325,
+   "score": 78,
+   "lcp": 3941.8624999999993,
+   "cls": 0.1270270455234608,
+   "tbt": 43.5,
+   "fcp": 2887.5142499999997,
+   "bytes": 695148,
    "lcpEl": "",
    "big": [
     "https://www.googletagmanager.com/gtag/js 180 KB",
-    "/assets/img/wfull/vow-god.webp 177 KB",
-    "/assets/img/wfull/vow-neighbor.webp 170 KB"
+    "/assets/img/wfull/vow-god.webp 178 KB",
+    "/assets/img/w960/join-header-7.webp 147 KB"
    ],
-   "tips": []
+   "tips": [
+    "Reduce unused CSS (~300ms)",
+    "Properly size images (~300ms)"
+   ]
   },
   {
    "page": "/teams/",
-   "score": 92,
-   "lcp": 3170.3125,
-   "cls": 0.0344675874382098,
-   "tbt": 68.5,
-   "fcp": 1539.1769,
-   "bytes": 839411,
+   "score": 83,
+   "lcp": 3392.6069,
+   "cls": 0.1388652967139103,
+   "tbt": 47.5,
+   "fcp": 2480.4592000000002,
+   "bytes": 840398,
    "lcpEl": "",
    "big": [
     "https://www.googletagmanager.com/gtag/js 180 KB",
     "/assets/img/w960/team-serve-7.webp 174 KB",
     "/assets/img/w960/team-cross.webp 163 KB"
    ],
-   "tips": []
+   "tips": [
+    "Reduce unused CSS (~310ms)"
+   ]
   },
   {
    "page": "/volunteer/",
-   "score": 97,
-   "lcp": 2451.6755,
-   "cls": 0.02929961685917881,
-   "tbt": 71,
-   "fcp": 1540.1352000000002,
-   "bytes": 1213323,
+   "score": 84,
+   "lcp": 3203.1021999999994,
+   "cls": 0.1240789985343995,
+   "tbt": 59.5,
+   "fcp": 2734.9585,
+   "bytes": 1214307,
    "lcpEl": "",
    "big": [
     "https://www.googletagmanager.com/gtag/js 180 KB",
     "/assets/sq/w960/cf1257c88cc08cb7.webp 149 KB",
     "/assets/sq/w960/1b7c946b3a1064a0.webp 121 KB"
    ],
-   "tips": []
+   "tips": [
+    "Reduce unused CSS (~300ms)"
+   ]
   },
   {
    "page": "/newsletter/",
-   "score": 92,
-   "lcp": 1959.4646999999998,
-   "cls": 0.15380865938482782,
-   "tbt": 65.50000000000045,
-   "fcp": 1659.4499,
-   "bytes": 1181887,
+   "score": 88,
+   "lcp": 1809.0561999999998,
+   "cls": 0.219580234168806,
+   "tbt": 96.99999999999909,
+   "fcp": 1523.6172000000001,
+   "bytes": 1182761,
    "lcpEl": "",
    "big": [
     "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js 353 KB",
@@ -296,12 +300,12 @@
   },
   {
    "page": "/privacy/",
-   "score": 98,
-   "lcp": 1809.613,
-   "cls": 0.0001777575146041712,
-   "tbt": 95,
-   "fcp": 1540.1323,
-   "bytes": 344227,
+   "score": 90,
+   "lcp": 2730.1218499999995,
+   "cls": 0.07995927915607673,
+   "tbt": 50.5,
+   "fcp": 2730.1218499999995,
+   "bytes": 345228,
    "lcpEl": "",
    "big": [
     "https://www.googletagmanager.com/gtag/js 180 KB",
