@@ -1,6 +1,6 @@
-# Site check: all good
+# Site check: 1 problem
 
-https://ywamsanfrancisco.org/ · Nov 30, 2026, 10:40 AM (San Francisco time)
+https://ywamsanfrancisco.org/ · Nov 30, 2026, 7:58 PM (San Francisco time)
 
 ## Repository
 - ✅ **Code:** the admin page's code is valid
@@ -9,6 +9,7 @@ https://ywamsanfrancisco.org/ · Nov 30, 2026, 10:40 AM (San Francisco time)
 - ✅ **Security:** no known high-risk vulnerabilities in the sign-in service's packages
 
 ## Live site
+- ❌ **Links:** 1 broken link(s)/file(s) inside the site: /assets/sq/5af0354ecf44c3a8.png (503)
 - ✅ **Pages:** sitemap lists 121 pages
 - ✅ **Pages:** all 121 sitemap pages load
 - ✅ **Security:** every page has its security policy (CSP)
@@ -18,7 +19,6 @@ https://ywamsanfrancisco.org/ · Nov 30, 2026, 10:40 AM (San Francisco time)
 - ✅ **Search:** every page has a title
 - ✅ **Search:** robots.txt is right
 - ✅ **Blog:** RSS feed works (25 posts)
-- ✅ **Links:** all 316 links, photos, styles and scripts inside the site work
 - ✅ **Old addresses:** all 109 old Squarespace addresses redirect
 - ✅ **Browser:** desktop: 10 key pages load with no errors, nothing too wide
 - ✅ **Browser:** phone: 10 key pages load with no errors, nothing too wide
@@ -39,4 +39,4 @@ https://ywamsanfrancisco.org/ · Nov 30, 2026, 10:40 AM (San Francisco time)
 - ✅ **Email:** SPF email record present
 - ✅ **Email:** Resend email record (DKIM) in place
 
-Run: https://github.com/lilbirdlifecoaching/ywamsf-dts/actions/runs/46486570311
+Run: https://github.com/lilbirdlifecoaching/ywamsf-dts/actions/runs/46572182413
