@@ -1,7 +1,7 @@
 {
  "site": "https://ywamsanfrancisco.org/",
- "at": "2026-12-02T18:40:19.575Z",
- "fails": 1,
+ "at": "2026-12-02T18:42:38.328Z",
+ "fails": 0,
  "warnings": 0,
  "results": [
   {
@@ -56,8 +56,8 @@
   },
   {
    "area": "Old addresses",
-   "level": "fail",
-   "msg": "1 old Squarespace address(es) no longer redirect: /restoration-initiatives (503)"
+   "level": "ok",
+   "msg": "all 109 old Squarespace addresses redirect"
   },
   {
    "area": "Browser",
