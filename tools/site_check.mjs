@@ -23,6 +23,8 @@ async function get(url, opts = {}) {
     try {
       const r = await fetch(url, Object.assign({ redirect: 'manual', headers: { 'User-Agent': 'YWAMSF-site-check/1.0' } }, opts, { signal: AbortSignal.timeout(20000) }));
       const text = opts.method === 'HEAD' ? '' : await r.text();
+      // GitHub Pages sometimes answers one request in a few hundred with a passing 502/503/504: try again before calling it broken
+      if ([502, 503, 504].includes(r.status) && attempt < 2) { await new Promise((s) => setTimeout(s, 3000 * (attempt + 1))); continue; }
       return { status: r.status, headers: r.headers, text, url };
     } catch (e) { if (attempt === 2) return { status: 0, error: String(e.message || e), text: '', headers: new Headers(), url }; await new Promise((s) => setTimeout(s, 1500)); }
   }
