@@ -1,6 +1,6 @@
 # Site check: 1 problem
 
-https://ywamsanfrancisco.org/ · Nov 30, 2026, 7:58 PM (San Francisco time)
+https://ywamsanfrancisco.org/ · Dec 2, 2026, 10:40 AM (San Francisco time)
 
 ## Repository
 - ✅ **Code:** the admin page's code is valid
@@ -9,7 +9,7 @@ https://ywamsanfrancisco.org/ · Nov 30, 2026, 7:58 PM (San Francisco time)
 - ✅ **Security:** no known high-risk vulnerabilities in the sign-in service's packages
 
 ## Live site
-- ❌ **Links:** 1 broken link(s)/file(s) inside the site: /assets/sq/5af0354ecf44c3a8.png (503)
+- ❌ **Old addresses:** 1 old Squarespace address(es) no longer redirect: /restoration-initiatives (503)
 - ✅ **Pages:** sitemap lists 121 pages
 - ✅ **Pages:** all 121 sitemap pages load
 - ✅ **Security:** every page has its security policy (CSP)
@@ -19,7 +19,7 @@ https://ywamsanfrancisco.org/ · Nov 30, 2026, 7:58 PM (San Francisco time)
 - ✅ **Search:** every page has a title
 - ✅ **Search:** robots.txt is right
 - ✅ **Blog:** RSS feed works (25 posts)
-- ✅ **Old addresses:** all 109 old Squarespace addresses redirect
+- ✅ **Links:** all 316 links, photos, styles and scripts inside the site work
 - ✅ **Browser:** desktop: 10 key pages load with no errors, nothing too wide
 - ✅ **Browser:** phone: 10 key pages load with no errors, nothing too wide
 - ✅ **Admin:** admin page opens to its sign-in screen
@@ -29,7 +29,7 @@ https://ywamsanfrancisco.org/ · Nov 30, 2026, 7:58 PM (San Francisco time)
 - ✅ **Security:** service refuses other websites (CORS)
 - ✅ **Security:** wrong passwords are refused
 - ✅ **Blog:** blog reactions are working
-- ✅ **Domain:** security certificate valid for 83 more days
+- ✅ **Domain:** security certificate valid for 81 more days
 - ✅ **Security:** http:// sends visitors to https://
 - ✅ **Domain:** www.ywamsanfrancisco.org goes to ywamsanfrancisco.org
 - ✅ **Domain:** ywamsanfrancisco.com forwards to the site
@@ -39,4 +39,4 @@ https://ywamsanfrancisco.org/ · Nov 30, 2026, 7:58 PM (San Francisco time)
 - ✅ **Email:** SPF email record present
 - ✅ **Email:** Resend email record (DKIM) in place
 
-Run: https://github.com/lilbirdlifecoaching/ywamsf-dts/actions/runs/46572182413
+Run: https://github.com/lilbirdlifecoaching/ywamsf-dts/actions/runs/46942621841
