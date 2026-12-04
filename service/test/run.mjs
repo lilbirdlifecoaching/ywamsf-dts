@@ -44,6 +44,11 @@ const server = http.createServer(async (req, res) => {
       return { rows: [row(['Organic Search'], [7])] };
     }) });
   }
+  if (/:runReport$/.test(u.pathname)) {
+    if (req.headers.authorization !== 'Bearer G-TOKEN') return send(401, { error: { message: 'no' } });
+    const row = (d, m) => ({ dimensionValues: d.map((value) => ({ value })), metricValues: m.map((value) => ({ value: String(value) })) });
+    return send(200, { rows: [row(['/dts/'], [40, 20, 1200, 0.7]), row(['/give/'], [18, 12, 60, 0.2])] });
+  }
   if (/searchAnalytics\/query$/.test(u.pathname)) {
     assert.match(decodeURIComponent(u.pathname), /sites\/sc-domain:ywamsanfrancisco\.org\//);
     const q = JSON.parse(body), d = (q.dimensions || [])[0];
@@ -260,6 +265,11 @@ r = await call('GET', '/health'); assert.equal(r.analytics.GOOGLE_SA_KEY, 'missi
   assert.equal(a.cf.totals.views, 9); assert.equal(a.cf.referrers.length, 1);
   ok('dashboard: signs in to Google with the service account and reads GA4, Search Console and Cloudflare');
   const calls = analyticsCalls.length; a = await c2('/analytics?days=30', tok); assert.equal(a.cached, true); assert.equal(analyticsCalls.length, calls); ok('dashboard numbers are kept for an hour');
+  const rr = await mf2.dispatchFetch('http://svc/analytics/report', { method: 'POST', headers: { Origin: 'https://ywamembers.org', Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: '{}' });
+  const rj = await rr.json(); assert.equal(rj.ok, true, JSON.stringify(rj));
+  const saved = Buffer.from(files.get('site-checks/analytics.md').b64, 'base64').toString('utf8');
+  assert.match(saved, /# Analytics report/); assert.match(saved, /\| Visitors \| 22 \| 11 \| \+100% \|/); assert.match(saved, /Google searches/); assert.match(saved, /Pages over the last 30 days/);
+  ok('weekly analytics report is written for the site check');
   await mf2.dispose();
 }
 

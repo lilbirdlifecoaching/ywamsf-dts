@@ -196,3 +196,86 @@ export async function analyticsReport(env, days, fresh) {
   }
   return out;
 }
+
+/* ------------------------------------------------------------------ weekly report (read by the scheduled site check) */
+// Every Monday (cron in wrangler.toml) and on demand (admin → How it's going → "Save a report now"), the service writes
+// site-checks/analytics.md on the `site-checks` branch: last 7 days against the 7 before, pages over 30 days with how long
+// people stay, how people find the site, and Google search opportunities. Claude's scheduled site check reads it and
+// suggests improvements. Numbers only: no visitor is identifiable.
+const pct = (now, before) => !before ? (now ? 'new' : '–') : (now === before ? '0%' : (now > before ? '+' : '−') + Math.abs(Math.round((now - before) / before * 100)) + '%');
+const secs = (s) => { s = Math.round(+s || 0); return s < 60 ? s + 's' : Math.floor(s / 60) + 'm ' + (s % 60) + 's'; };
+const cell = (s) => String(s == null ? '' : s).replace(/\|/g, '/').replace(/\s+/g, ' ').slice(0, 90);
+async function ga4Pages(env, token, days) {
+  const url = (env.GA4_API || 'https://analyticsdata.googleapis.com') + '/v1beta/properties/' + String(env.GA4_PROPERTY_ID).trim() + ':runReport';
+  const j = await gjson(url, token, { dateRanges: [{ startDate: (days - 1) + 'daysAgo', endDate: 'today' }], dimensions: [{ name: 'pagePath' }],
+    metrics: [{ name: 'screenPageViews' }, { name: 'activeUsers' }, { name: 'userEngagementDuration' }, { name: 'engagementRate' }], orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }], limit: 100 });
+  return rows(j).filter((r) => r.d[0] && r.d[0] !== '(not set)').map((r) => ({ path: r.d[0], views: r.m[0], users: r.m[1], avg: r.m[1] ? r.m[2] / r.m[1] : 0, rate: Math.round(r.m[3] * 100) }));
+}
+async function gscQueries(env, token, days) {
+  const site = String(env.GSC_SITE || 'sc-domain:ywamsanfrancisco.org');
+  const url = (env.GSC_API || 'https://www.googleapis.com') + '/webmasters/v3/sites/' + encodeURIComponent(site) + '/searchAnalytics/query';
+  const j = await gjson(url, token, { startDate: sfDate(days + 1), endDate: sfDate(2), dimensions: ['query', 'page'], rowLimit: 250, dataState: 'all' });
+  return (j.rows || []).map((r) => ({ query: r.keys[0], page: r.keys[1].replace(/^https?:\/\/[^/]+/, '') || '/', clicks: num(r.clicks), impressions: num(r.impressions), ctr: num(r.ctr), position: num(r.position) }));
+}
+export async function analyticsReportMarkdown(env) {
+  const st = analyticsStatus(env);
+  const w = await analyticsReport(env, 7, true), m = await analyticsReport(env, 30, true);
+  const out = [], today = sfDate(0);
+  out.push('# Analytics report: week to ' + today, '', 'ywamsanfrancisco.org · San Francisco time · from Google Analytics 4, Google Search Console and Cloudflare Web Analytics. The team\u2019s own browsers, the admin\u2019s previews and automated checks are not counted (since Dec 4 2026).', '');
+  const status = ['ga4', 'gsc', 'cf'].map((k) => ({ ga4: 'Google Analytics', gsc: 'Search Console', cf: 'Cloudflare' })[k] + ': ' + ((w.status || {})[k] || 'not set up')).join(' · ');
+  out.push('Sources: ' + status, '');
+  if (w.sample) { out.push('**Not connected yet: these would be sample numbers, so no report.**'); return out.join('\n') + '\n'; }
+  const g = w.ga4, sc = w.gsc, cf = w.cf;
+  out.push('## Last 7 days against the 7 before', '', '| Measure | Last 7 days | 7 days before | Change |', '|---|---|---|---|');
+  if (g) {
+    out.push('| Visitors | ' + g.totals.visitors + ' | ' + g.before.visitors + ' | ' + pct(g.totals.visitors, g.before.visitors) + ' |');
+    out.push('| Pages viewed | ' + g.totals.views + ' | ' + g.before.views + ' | ' + pct(g.totals.views, g.before.views) + ' |');
+    out.push('| Time on the site per visitor | ' + secs(g.totals.avg_engaged_sec) + ' | ' + secs(g.before.avg_engaged_sec) + ' | ' + pct(g.totals.avg_engaged_sec, g.before.avg_engaged_sec) + ' |');
+    out.push('| Engaged visits (stayed 10s+, 2+ pages or acted) | ' + g.totals.engagement_rate + '% | ' + g.before.engagement_rate + '% | ' + (g.totals.engagement_rate - g.before.engagement_rate >= 0 ? '+' : '−') + Math.abs(g.totals.engagement_rate - g.before.engagement_rate) + ' pts |');
+    (g.actions || []).forEach((a) => out.push('| ' + a.label + ' | ' + a.now + ' | ' + a.before + ' | ' + pct(a.now, a.before) + ' |'));
+  }
+  if (sc) {
+    out.push('| Clicks from Google | ' + sc.totals.clicks + ' | ' + sc.before.clicks + ' | ' + pct(sc.totals.clicks, sc.before.clicks) + ' |');
+    out.push('| Times shown in Google | ' + sc.totals.impressions + ' | ' + sc.before.impressions + ' | ' + pct(sc.totals.impressions, sc.before.impressions) + ' |');
+    out.push('| Average spot in Google results | ' + (sc.totals.position || '–') + ' | ' + (sc.before.position || '–') + ' | lower is better |');
+  }
+  if (cf) out.push('| Visits (Cloudflare, ad-blockers included) | ' + cf.totals.visits + ' | – | – |');
+  out.push('');
+  let token = null;
+  try { token = st.GOOGLE_SA_KEY === 'ok' ? await googleToken(env) : null; } catch (e) {}
+  if (token && st.GA4_PROPERTY_ID === 'ok') {
+    try {
+      const pages = await ga4Pages(env, token, 30);
+      out.push('## Pages over the last 30 days', '', 'Most viewed, with how long people stayed and the share of engaged visits.', '', '| Page | Views | Visitors | Time per visitor | Engaged |', '|---|---|---|---|---|');
+      pages.slice(0, 15).forEach((p) => out.push('| ' + cell(p.path) + ' | ' + p.views + ' | ' + p.users + ' | ' + secs(p.avg) + ' | ' + p.rate + '% |'));
+      const weak = pages.filter((p) => p.views >= 15).sort((a, b) => a.rate - b.rate || a.avg - b.avg).slice(0, 6);
+      if (weak.length) {
+        out.push('', '### Pages where people leave quickest (15+ views)', '', '| Page | Views | Time per visitor | Engaged |', '|---|---|---|---|');
+        weak.forEach((p) => out.push('| ' + cell(p.path) + ' | ' + p.views + ' | ' + secs(p.avg) + ' | ' + p.rate + '% |'));
+      }
+      out.push('');
+    } catch (e) { out.push('Pages: couldn\u2019t load (' + cell(e.message) + ')', ''); }
+  }
+  const mg = m.ga4;
+  if (mg) {
+    out.push('## How people find the site (30 days, visits)', '', ...mg.channels.slice(0, 8).map((c) => '- ' + c.name + ': ' + c.value), '');
+    out.push('Top websites sending visitors: ' + mg.sources.filter((s) => s.name !== '(direct)').slice(0, 8).map((s) => s.name + ' ' + s.value).join(', '), '');
+    const dev = mg.devices, tot = dev.reduce((a, b) => a + b.value, 0) || 1;
+    out.push('Devices: ' + dev.map((d) => d.name + ' ' + Math.round(d.value / tot * 100) + '%').join(', ') + ' · Top cities: ' + mg.cities.slice(0, 6).map((c) => c.name).join(', '), '');
+  }
+  if (token) {
+    try {
+      const q = await gscQueries(env, token, 28);
+      const byQ = {}; q.forEach((r) => { const x = byQ[r.query] || (byQ[r.query] = { query: r.query, clicks: 0, impressions: 0, posw: 0, page: r.page, best: 0 }); x.clicks += r.clicks; x.impressions += r.impressions; x.posw += r.position * r.impressions; if (r.impressions > x.best) { x.best = r.impressions; x.page = r.page; } });
+      const list = Object.values(byQ).map((x) => Object.assign(x, { position: x.impressions ? x.posw / x.impressions : 0, ctr: x.impressions ? x.clicks / x.impressions : 0 }));
+      out.push('## Google searches (last 28 days, Search Console runs ~2 days behind)', '', '| Search | Clicks | Shown | Click rate | Avg spot | Page Google shows |', '|---|---|---|---|---|---|');
+      list.sort((a, b) => b.clicks - a.clicks || b.impressions - a.impressions).slice(0, 15).forEach((x) => out.push('| ' + cell(x.query) + ' | ' + x.clicks + ' | ' + x.impressions + ' | ' + Math.round(x.ctr * 100) + '% | ' + x.position.toFixed(1) + ' | ' + cell(x.page) + ' |'));
+      const near = list.filter((x) => x.impressions >= 15 && x.position > 4 && x.position <= 20).sort((a, b) => b.impressions - a.impressions).slice(0, 8);
+      if (near.length) { out.push('', '### Close to the top of Google (spot 4–20, shown 15+ times): a better page or title could win these', ''); near.forEach((x) => out.push('- \u201c' + x.query + '\u201d: spot ' + x.position.toFixed(1) + ', shown ' + x.impressions + ' times, ' + x.clicks + ' clicks → ' + x.page)); }
+      const lowctr = list.filter((x) => x.impressions >= 30 && x.position <= 5 && x.ctr < 0.03).sort((a, b) => b.impressions - a.impressions).slice(0, 6);
+      if (lowctr.length) { out.push('', '### Seen high in Google but rarely clicked: improve the search title or description (admin → Search & sharing)', ''); lowctr.forEach((x) => out.push('- \u201c' + x.query + '\u201d: spot ' + x.position.toFixed(1) + ', ' + Math.round(x.ctr * 100) + '% click rate → ' + x.page)); }
+      out.push('');
+    } catch (e) { out.push('Google searches: couldn\u2019t load (' + cell(e.message) + ')', ''); }
+  }
+  return out.join('\n') + '\n';
+}

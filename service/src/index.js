@@ -13,7 +13,7 @@
    for the admin's "How it's going" dashboard: GOOGLE_SA_KEY, GA4_PROPERTY_ID, CF_ANALYTICS_TOKEN, CF_ACCOUNT_ID (see analytics.js).
    Settings (wrangler.toml [vars]): REPO, BRANCH, ALLOWED_ORIGINS, ADMIN_URL, SITE_URL, MAIL_FROM, GITHUB_API. */
 
-import { analyticsReport, analyticsStatus } from './analytics.js';
+import { analyticsReport, analyticsStatus, analyticsReportMarkdown } from './analytics.js';
 
 const DAY = 86400, HOUR = 3600;
 const SESSION_IDLE = 45 * 60, SESSION_MAX = 12 * HOUR;
@@ -113,8 +113,8 @@ function gh(env) {
         return { sha: d.sha, text: d.content != null && d.encoding === 'base64' ? b64ToUtf8(d.content) : null, size: d.size };
       } catch (e) { if (e.gh === 404) return { sha: null, text: null }; throw e; }
     },
-    async put(path, b64content, message, sha, author) {
-      const body = { message, content: b64content, branch, committer: { name: 'YWAM SF site admin', email: 'site-admin@ywamsanfrancisco.org' } };
+    async put(path, b64content, message, sha, author, toBranch) {
+      const body = { message, content: b64content, branch: toBranch || branch, committer: { name: 'YWAM SF site admin', email: 'site-admin@ywamsanfrancisco.org' } };
       if (author) body.author = { name: author, email: 'site-admin@ywamsanfrancisco.org' };   // people's own emails never go to GitHub
       if (sha) body.sha = sha;
       try { return await call('PUT', `/repos/${repo}/contents/${enc_(path)}`, body); }
@@ -638,6 +638,20 @@ route('POST', '/comments/:id/reject', async (req, env, body, p) => {
   return { ok: true };
 });
 
+// Weekly analytics report → site-checks/analytics.md (+ a dated copy) on the `site-checks` branch, for the scheduled site check.
+async function saveAnalyticsReport(env) {
+  const md = await analyticsReportMarkdown(env), g = gh(env), day = new Date().toISOString().slice(0, 10);
+  for (const path of ['site-checks/analytics.md', 'site-checks/analytics-history/' + day + '.md']) {
+    const cur = await g.get(path, 'site-checks');
+    await g.put(path, utf8ToB64(md), 'Analytics report ' + day, cur.sha, null, 'site-checks');
+  }
+  return { ok: true, path: 'site-checks/analytics.md', bytes: md.length };
+}
+route('POST', '/analytics/report', async (req, env) => {
+  const u = await currentUser(env, req); need(u, 'admin');
+  return saveAnalyticsReport(env);
+});
+
 // "How it's going" dashboard (admin home): anyone signed in can see it; a fresh fetch at most every 5 minutes.
 route('GET', '/analytics', async (req, env, body, p, url) => {
   await currentUser(env, req);
@@ -686,6 +700,10 @@ export default {
       console.log('[error]', e && e.stack || e);
       return json({ error: 'Something went wrong on our side. Try again in a minute.' }, 500, c.h);
     }
+  },
+  // Cron (wrangler.toml [triggers]): Mondays, the weekly analytics report for the site check.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(saveAnalyticsReport(env).catch((e) => console.log('[analytics report]', e && e.stack || e)));
   }
 };
 

@@ -755,7 +755,8 @@
         panel('Where visitors are', null, barList(g.cities.length ? g.cities : g.countries));
       }
       body.appendChild(h('p', { class: 'st-foot' }, (r.sample ? 'Sample data' : 'Updated ' + ago(r.updated)) + '. ', h('button', { class: 'link', type: 'button', text: 'Refresh now', onclick: function () { body.textContent = ''; body.appendChild(h('p', { class: 'loading', text: 'Fetching fresh numbers…' })); load(true); } }),
-        ' · Sources: Google Analytics, Google Search Console, Cloudflare Web Analytics. Open ', h('a', { href: 'https://analytics.google.com/', target: '_blank', rel: 'noopener', text: 'Google Analytics ↗' }), ' for more detail.'));
+        ' · Sources: Google Analytics, Google Search Console, Cloudflare Web Analytics. Open ', h('a', { href: 'https://analytics.google.com/', target: '_blank', rel: 'noopener', text: 'Google Analytics ↗' }), ' for more detail.',
+        ROLE() === 'admin' && !r.sample ? h('span', null, ' · ', h('button', { class: 'link', type: 'button', text: 'Save a report for the site check now', title: 'A report is saved automatically every Monday morning; Claude’s site check reads it and suggests improvements.', onclick: function (e) { var b = e.target; b.disabled = true; b.textContent = 'Saving…'; api('POST', '/analytics/report').then(function () { b.textContent = 'Report saved ✓'; }).catch(function (err) { b.disabled = false; b.textContent = 'Couldn’t save: ' + err.message; }); } })) : null));
     }
   }
 

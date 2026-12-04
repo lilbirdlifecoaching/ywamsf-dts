@@ -83,6 +83,9 @@ Claude project **"Ange YWAM"** as `claude/ywam-sf-website-work-log.md`. Read it 
   real visitors: not in a frame (admin Visual editor preview), not when `navigator.webdriver` (site check, speed test), not
   when localStorage `ywamsf.staff` = "1" (set by admin.js on load, so the team's own browsing isn't counted). The site check
   hides webdriver and swallows the analytics hits so it still catches a CSP block on the scripts; Lighthouse blocks them.
+  Weekly analytics report: the service's cron (wrangler.toml [triggers], Mondays 12:47 UTC) and admin → How it's going → "Save a
+  report…" (POST /analytics/report, admins) write `site-checks/analytics.md` (+ `analytics-history/DATE.md`) on the site-checks
+  branch (`analyticsReportMarkdown()` in analytics.js); the scheduled site check reads it.
   Admin dashboard: headline numbers are GA4 only (time = GA4 average engagement time per active user, foreground only);
   "Clicks from Google" is Search Console; Cloudflare is the second chart line (and the fallback if GA4 isn't connected).
 - **Announcements (Nov 23 2026):** `content/banner.json` = `{items: [{text, link_text, link_url, from_date,
