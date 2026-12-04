@@ -1,6 +1,6 @@
 {
  "site": "https://ywamsanfrancisco.org/",
- "at": "2026-12-03T15:57:41.536Z",
+ "at": "2026-12-04T18:40:00.212Z",
  "fails": 0,
  "warnings": 0,
  "results": [
@@ -107,7 +107,7 @@
   {
    "area": "Domain",
    "level": "ok",
-   "msg": "security certificate valid for 80 more days"
+   "msg": "security certificate valid for 79 more days"
   },
   {
    "area": "Security",
