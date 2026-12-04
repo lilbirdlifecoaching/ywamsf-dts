@@ -201,6 +201,9 @@
   }
   function busy(btn, on, label) { btn.disabled = on; if (label) btn.textContent = label; }
 
+  // The team's own visits to the website shouldn't count as visitors: opening the admin marks this browser, and the site's
+  // pages then skip Google Analytics and Cloudflare (src7/build.py ANALYTICS). Same site, so the mark is shared.
+  try { localStorage.setItem('ywamsf.staff', '1'); } catch (e) {}
   function boot() {
     if (!window.crypto || !crypto.subtle) { mount(gate([h('h1', { text: 'Secure connection needed' }), h('p', { text: 'Open this page over https (ywamsanfrancisco.org/admin/) in an up-to-date browser.' })])); return; }
     if (!SERVICE) { loadPublicKeys().then(function (k) { KEYS = k && Array.isArray(k.users) ? k : { version: 1, users: [] }; if (KEYS.users.length) showLogin(); else showSetup(); }); return; }

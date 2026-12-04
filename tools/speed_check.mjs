@@ -25,7 +25,7 @@ for (const p of PAGES) {
   let best = null;
   for (let i = 0; i < RUNS; i++) {
     try {
-      const r = await lighthouse(SITE + p, { port: chrome.port, output: 'json', logLevel: 'error', onlyCategories: ['performance'], formFactor: 'mobile', screenEmulation: { mobile: true, width: 390, height: 844, deviceScaleFactor: 2 } });
+      const r = await lighthouse(SITE + p, { port: chrome.port, output: 'json', logLevel: 'error', onlyCategories: ['performance'], formFactor: 'mobile', blockedUrlPatterns: ['*googletagmanager.com*', '*google-analytics.com*', '*analytics.google.com*', '*cloudflareinsights.com*'], screenEmulation: { mobile: true, width: 390, height: 844, deviceScaleFactor: 2 } });
       const lhr = r.lhr, a = lhr.audits;
       const res = {
         page: '/' + p, score: Math.round((lhr.categories.performance.score || 0) * 100),

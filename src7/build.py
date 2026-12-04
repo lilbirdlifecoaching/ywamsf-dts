@@ -378,15 +378,26 @@ CSP_SCRIPT = (' https://*.googletagmanager.com' if GA4_ID else '') + (' https://
 GA4_HOSTS = ' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com'
 CSP_CONNECT = (GA4_HOSTS if GA4_ID else '') + (' https://cloudflareinsights.com' if CF_BEACON else '')
 CSP_IMG = GA4_HOSTS if GA4_ID else ''
+# Visits that aren't real visitors are not counted (Dec 4 2026), so the numbers in GA4, Cloudflare and the admin's
+# "How it's going" page are accurate:
+#  - the team's own browsers: opening the admin page marks that browser (localStorage "ywamsf.staff" = "1"),
+#  - pages shown inside the admin (Visual editor preview: the page is in a frame),
+#  - automated browsers (our site check and speed test: navigator.webdriver is true).
 ANALYTICS = ''
-if GA4_ID:
+_NOCOUNT = ('var n=true;try{n=window.top!==window||navigator.webdriver||localStorage.getItem("ywamsf.staff")==="1"}catch(e){}'
+            'window.YWAMSF_NOCOUNT=n;')
+if GA4_ID or CF_BEACON:
     # Google's script (180 KB) loads once the page has finished loading, so it never slows the page down; anything that
-    # happens before then is queued in dataLayer and sent when it arrives.
-    ANALYTICS += ('<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","%s");'
-                  'addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;'
-                  's.src="https://www.googletagmanager.com/gtag/js?id=%s";document.head.appendChild(s);},1200);});</script>') % (GA4_ID, GA4_ID)
-if CF_BEACON:
-    ANALYTICS += '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "%s"}\'></script>' % CF_BEACON
+    # happens before then is queued in dataLayer and sent when it arrives. Cloudflare's beacon loads the same way.
+    _load = ''
+    if GA4_ID:
+        _load += 'var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=%s";document.head.appendChild(s);' % GA4_ID
+    if CF_BEACON:
+        _load += ('var c=document.createElement("script");c.defer=true;c.src="https://static.cloudflareinsights.com/beacon.min.js";'
+                  'c.setAttribute("data-cf-beacon",\'{"token": "%s"}\');document.head.appendChild(c);') % CF_BEACON
+    ANALYTICS = ('<script>(function(){' + _NOCOUNT +
+                 ('window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config","%s");' % GA4_ID if GA4_ID else '') +
+                 'if(n)return;addEventListener("load",function(){setTimeout(function(){' + _load + '},1200);});})();</script>')
 def verification_tags(path):
     if path != '': return ''
     return (('<meta name="google-site-verification" content="%s">' % GSV) if GSV else '') + (('<meta name="msvalidate.01" content="%s">' % BSV) if BSV else '')

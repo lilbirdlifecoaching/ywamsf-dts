@@ -112,6 +112,10 @@ for (const [label, ctxOpts] of [['desktop', { viewport: { width: 1440, height: 9
   const problems = [];
   for (const p of KEY) {
     const page = await ctx.newPage();
+    // Load the analytics scripts as a real visitor would (so a security-policy block on them is caught), but swallow the
+    // hits they send, so our own checks are never counted as visitors.
+    await page.addInitScript(() => { try { Object.defineProperty(navigator, 'webdriver', { get: () => false }); } catch (e) {} });
+    await page.route(/\/(g\/)?collect|cdn-cgi\/rum|doubleclick\.net|google\.com\/(ccm|measurement|pagead)/, (r) => r.fulfill({ status: 204, body: '' }));
     const errs = [];
     page.on('pageerror', (e) => errs.push('script error: ' + e.message.slice(0, 120)));
     page.on('console', (m) => { if (m.type() === 'error' && /Content Security Policy|Refused to/i.test(m.text())) { const u = (/'(https?:\/\/[^/' ]+)/.exec(m.text()) || [])[1] || m.text().slice(0, 80); errs.push('security policy blocks ' + u); } });

@@ -79,6 +79,12 @@ Claude project **"Ange YWAM"** as `claude/ywam-sf-website-work-log.md`. Read it 
   `site-checks/speed.md`. Average went 83 → 92 after: WebP copies for every photo (`_variant()`: w600/w960/w1600 + `wfull`, used in
   srcset by `phone_sizes()` and for background photos by `bg_webp()`), `lazy_imgs()` (lazy below the fold, first photo high
   priority), Google Fonts loaded without blocking, GA4 script loaded 1.2s after page load.
+- **Analytics accuracy (Dec 4 2026):** the `ANALYTICS` snippet in src7/build.py loads GA4 and the Cloudflare beacon only for
+  real visitors: not in a frame (admin Visual editor preview), not when `navigator.webdriver` (site check, speed test), not
+  when localStorage `ywamsf.staff` = "1" (set by admin.js on load, so the team's own browsing isn't counted). The site check
+  hides webdriver and swallows the analytics hits so it still catches a CSP block on the scripts; Lighthouse blocks them.
+  Admin dashboard: headline numbers are GA4 only (time = GA4 average engagement time per active user, foreground only);
+  "Clicks from Google" is Search Console; Cloudflare is the second chart line (and the fallback if GA4 isn't connected).
 - **Announcements (Nov 23 2026):** `content/banner.json` = `{items: [{text, link_text, link_url, from_date,
   from_part ''|morning|afternoon|evening, to_date, to_part morning|afternoon|evening, off}]}` (morning 6–12, afternoon 12–17,
   evening 17–24, SF time). `banner_html()` writes every not-ended item as a `.ann` with data-from/data-to; site5.js shows the one
