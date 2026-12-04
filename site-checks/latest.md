@@ -1,10 +1,10 @@
 # Site check: all good
 
-https://ywamsanfrancisco.org/ · Dec 4, 2026, 10:40 AM (San Francisco time)
+https://ywamsanfrancisco.org/ · Dec 4, 2026, 1:32 PM (San Francisco time)
 
 ## Repository
 - ✅ **Code:** the admin page's code is valid
-- ✅ **Code:** sign-in service tests pass (81 checks passed)
+- ✅ **Code:** sign-in service tests pass (82 checks passed)
 - ✅ **Security:** no keys, tokens or passwords committed to the repository
 - ✅ **Security:** no known high-risk vulnerabilities in the sign-in service's packages
 
@@ -39,4 +39,4 @@ https://ywamsanfrancisco.org/ · Dec 4, 2026, 10:40 AM (San Francisco time)
 - ✅ **Email:** SPF email record present
 - ✅ **Email:** Resend email record (DKIM) in place
 
-Run: https://github.com/lilbirdlifecoaching/ywamsf-dts/actions/runs/47399896466
+Run: https://github.com/lilbirdlifecoaching/ywamsf-dts/actions/runs/47429354465
