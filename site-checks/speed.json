@@ -1,142 +1,139 @@
 {
  "site": "https://ywamsanfrancisco.org/",
- "at": "2026-12-01T03:15:45.461Z",
- "avg": 86,
+ "at": "2026-12-08T02:39:05.511Z",
+ "avg": 94,
  "rows": [
   {
    "page": "/",
-   "score": 87,
-   "lcp": 3126.9461,
-   "cls": 0.007091858417505654,
-   "tbt": 49.5,
-   "fcp": 3126.9461,
-   "bytes": 3073114,
+   "score": 91,
+   "lcp": 3462.8736,
+   "cls": 0.03259966671050941,
+   "tbt": 0,
+   "fcp": 1551.3982000000003,
+   "bytes": 2880354,
    "lcpEl": "",
    "big": [
     "/assets/uploads/ig-02.jpg 203 KB",
     "/assets/img/hero-ellis-1250.jpg 181 KB",
     "/assets/uploads/ig-06.jpg 180 KB"
    ],
-   "tips": []
+   "tips": [
+    "Serve images in next-gen formats (~450ms)"
+   ]
   },
   {
    "page": "/about/",
-   "score": 88,
-   "lcp": 2884.0881999999997,
-   "cls": 0.07978152164147256,
-   "tbt": 65.5,
-   "fcp": 2884.0881999999997,
-   "bytes": 363335,
+   "score": 95,
+   "lcp": 1659.0357,
+   "cls": 0.1204302271653783,
+   "tbt": 23,
+   "fcp": 1545.9904999999999,
+   "bytes": 168973,
    "lcpEl": "",
    "big": [
-    "https://www.googletagmanager.com/gtag/js 180 KB",
     "/assets/site5.css 40 KB",
-    "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2 35 KB"
+    "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2 35 KB",
+    "https://fonts.gstatic.com/s/librecaslontext/v5/DdT678IGsGw1aF1JU10PUbTvNNaDMfq95-BDGjG2u9s.woff2 19 KB"
    ],
    "tips": []
   },
   {
    "page": "/about/people/",
-   "score": 85,
-   "lcp": 3557.1126000000004,
-   "cls": 0.00515595921107023,
-   "tbt": 65,
-   "fcp": 2834.07625,
-   "bytes": 791133,
+   "score": 89,
+   "lcp": 3078.0312950127436,
+   "cls": 0.02202667678136549,
+   "tbt": 0,
+   "fcp": 2852.716365394418,
+   "bytes": 596668,
    "lcpEl": "",
    "big": [
-    "https://www.googletagmanager.com/gtag/js 180 KB",
     "/assets/uploads/wfull/board-tim-svoboda.webp 147 KB",
-    "/assets/sq/w600/b9c60277793b6652.webp 75 KB"
+    "/assets/sq/w600/b9c60277793b6652.webp 75 KB",
+    "/assets/uploads/wfull/board-david-r-singh.webp 55 KB"
    ],
-   "tips": [
-    "Reduce unused CSS (~300ms)",
-    "Properly size images (~300ms)"
-   ]
+   "tips": []
   },
   {
    "page": "/about/news/",
-   "score": 77,
-   "lcp": 5648.6413,
-   "cls": 0.07978152164147256,
-   "tbt": 62,
-   "fcp": 1612.7936,
-   "bytes": 1187056,
+   "score": 82,
+   "lcp": 4810.15,
+   "cls": 0.021405591515099617,
+   "tbt": 0,
+   "fcp": 1773.4758,
+   "bytes": 992741,
    "lcpEl": "",
    "big": [
     "/assets/sq/w960/b9c60277793b6652.webp 190 KB",
-    "https://www.googletagmanager.com/gtag/js 180 KB",
-    "/assets/sq/w960/a1e72c79caf8d489.webp 171 KB"
+    "/assets/sq/w960/a1e72c79caf8d489.webp 171 KB",
+    "/assets/sq/w960/cf1257c88cc08cb7.webp 149 KB"
    ],
    "tips": [
-    "Properly size images (~450ms)",
-    "Reduce unused CSS (~300ms)"
+    "Properly size images (~450ms)"
    ]
   },
   {
    "page": "/about/resources/",
-   "score": 89,
-   "lcp": 3031.095149999999,
-   "cls": 0.01512843006751999,
-   "tbt": 62,
-   "fcp": 2881.0936500000003,
-   "bytes": 362363,
+   "score": 99,
+   "lcp": 1546.4951,
+   "cls": 0.041840258242617,
+   "tbt": 0,
+   "fcp": 1546.4951,
+   "bytes": 167894,
    "lcpEl": "",
    "big": [
-    "https://www.googletagmanager.com/gtag/js 180 KB",
     "/assets/site5.css 40 KB",
-    "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2 35 KB"
+    "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2 35 KB",
+    "https://fonts.gstatic.com/s/librecaslontext/v5/DdT678IGsGw1aF1JU10PUbTvNNaDMfq95-BDGjG2u9s.woff2 19 KB"
    ],
    "tips": []
   },
   {
    "page": "/blog/",
-   "score": 77,
-   "lcp": 4554.2143,
-   "cls": 0.0827295686305339,
-   "tbt": 49,
-   "fcp": 2992.9071000000004,
-   "bytes": 914470,
+   "score": 86,
+   "lcp": 4100.06245,
+   "cls": 0.023135912363309967,
+   "tbt": 0,
+   "fcp": 1635.9834,
+   "bytes": 720200,
    "lcpEl": "",
    "big": [
-    "https://www.googletagmanager.com/gtag/js 180 KB",
     "/assets/uploads/w960/blog-dts-j1-2028.webp 126 KB",
-    "/assets/uploads/w960/blog-img_0465-f506c8.webp 121 KB"
+    "/assets/uploads/w960/blog-img_0465-f506c8.webp 121 KB",
+    "/assets/uploads/w960/blog-dts28-6-x-4-in.webp 102 KB"
    ],
    "tips": [
-    "Reduce unused CSS (~300ms)",
     "Properly size images (~300ms)"
    ]
   },
   {
    "page": "/blog/2026/1/19/church-that-shows-up/",
-   "score": 84,
-   "lcp": 3489.5533000000005,
-   "cls": 0.1051623636879225,
-   "tbt": 49.5,
-   "fcp": 2732.1874,
-   "bytes": 697022,
+   "score": 92,
+   "lcp": 2129.3006,
+   "cls": 0.16422276439680009,
+   "tbt": 0,
+   "fcp": 1546.8718,
+   "bytes": 502853,
    "lcpEl": "",
    "big": [
-    "https://www.googletagmanager.com/gtag/js 180 KB",
     "/assets/uploads/w960/blog-img_0465-f506c8.webp 121 KB",
-    "/assets/uploads/w960/blog-dts28-6-x-4-in.webp 102 KB"
+    "/assets/uploads/w960/blog-dts28-6-x-4-in.webp 102 KB",
+    "/assets/uploads/w960/blog-slide-7-1afffb.webp 100 KB"
    ],
    "tips": []
   },
   {
    "page": "/contact/",
-   "score": 84,
-   "lcp": 3394.9303,
-   "cls": 0.1069480419136691,
-   "tbt": 61.5,
-   "fcp": 2882.0192000000006,
-   "bytes": 977663,
+   "score": 93,
+   "lcp": 2584.4013999999997,
+   "cls": 0.12275186326963461,
+   "tbt": 0,
+   "fcp": 1547.0038,
+   "bytes": 785067,
    "lcpEl": "",
    "big": [
-    "https://www.googletagmanager.com/gtag/js 180 KB",
     "/assets/sq/w960/cf1257c88cc08cb7.webp 149 KB",
-    "https://maps.googleapis.com/maps-api-v3/api/js/67/1d/places.js 97 KB"
+    "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/places.js 99 KB",
+    "https://maps.googleapis.com/maps-api-v3/api/js/67/3d/main.js 85 KB"
    ],
    "tips": [
     "Properly size images (~460ms)"
@@ -144,173 +141,163 @@
   },
   {
    "page": "/dts/",
-   "score": 91,
-   "lcp": 3216.0594,
-   "cls": 0.0827295686305339,
-   "tbt": 59,
-   "fcp": 1674.1462,
-   "bytes": 1171407,
+   "score": 99,
+   "lcp": 1810.0511000000001,
+   "cls": 0.02289342739942948,
+   "tbt": 0,
+   "fcp": 1697.5832,
+   "bytes": 976927,
    "lcpEl": "",
    "big": [
     "/assets/img/w960/dts-dinner-7.webp 203 KB",
-    "https://www.googletagmanager.com/gtag/js 180 KB",
-    "/assets/img/w960/dts-lunch-7.webp 99 KB"
+    "/assets/img/w960/dts-lunch-7.webp 99 KB",
+    "/assets/img/w960/rhythm-study.webp 80 KB"
    ],
    "tips": []
   },
   {
    "page": "/dts/apply/",
-   "score": 97,
-   "lcp": 1974.9865,
-   "cls": 0.07978152164147256,
-   "tbt": 44,
-   "fcp": 1540.017,
-   "bytes": 343721,
+   "score": 99,
+   "lcp": 1546.0365,
+   "cls": 0.021436644715415197,
+   "tbt": 0,
+   "fcp": 1546.0365,
+   "bytes": 149089,
    "lcpEl": "",
    "big": [
-    "https://www.googletagmanager.com/gtag/js 180 KB",
     "/assets/site5.css 40 KB",
-    "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2 35 KB"
+    "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2 35 KB",
+    "https://fonts.gstatic.com/s/librecaslontext/v5/DdT678IGsGw1aF1JU10PUbTvNNaDMfq95-BDGjG2u9s.woff2 19 KB"
    ],
    "tips": []
   },
   {
    "page": "/dts/inquire/",
-   "score": 90,
-   "lcp": 2729.2163,
-   "cls": 0.07978152164147256,
-   "tbt": 47.5,
-   "fcp": 2729.2163,
-   "bytes": 343551,
+   "score": 99,
+   "lcp": 1546.1938,
+   "cls": 0.02365796066365829,
+   "tbt": 0,
+   "fcp": 1546.1938,
+   "bytes": 149124,
    "lcpEl": "",
    "big": [
-    "https://www.googletagmanager.com/gtag/js 180 KB",
     "/assets/site5.css 40 KB",
-    "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2 35 KB"
+    "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2 35 KB",
+    "https://fonts.gstatic.com/s/librecaslontext/v5/DdT678IGsGw1aF1JU10PUbTvNNaDMfq95-BDGjG2u9s.woff2 19 KB"
    ],
    "tips": []
   },
   {
    "page": "/ellis-room/",
-   "score": 84,
-   "lcp": 4160.135399999999,
-   "cls": 0.0891460553322503,
-   "tbt": 50,
-   "fcp": 1616.4588999999996,
-   "bytes": 1030260,
+   "score": 99,
+   "lcp": 1774.1353000000001,
+   "cls": 0.020276456615978974,
+   "tbt": 0,
+   "fcp": 1774.1353000000001,
+   "bytes": 835910,
    "lcpEl": "",
    "big": [
-    "https://www.googletagmanager.com/gtag/js 180 KB",
     "/assets/sq/w960/a1e72c79caf8d489.webp 171 KB",
-    "/assets/sq/w960/cf1257c88cc08cb7.webp 149 KB"
+    "/assets/sq/w960/cf1257c88cc08cb7.webp 149 KB",
+    "/assets/img/w960/er-header-7.webp 68 KB"
    ],
-   "tips": [
-    "Reduce unused CSS (~300ms)"
-   ]
+   "tips": []
   },
   {
    "page": "/give/",
-   "score": 89,
-   "lcp": 3457.840599999999,
-   "cls": 0.08336982058920336,
-   "tbt": 47.5,
-   "fcp": 1522.1716000000001,
-   "bytes": 654427,
+   "score": 92,
+   "lcp": 3309.3259,
+   "cls": 0.0005672560744886164,
+   "tbt": 0,
+   "fcp": 1547.7499,
+   "bytes": 448052,
    "lcpEl": "",
    "big": [
-    "https://www.googletagmanager.com/gtag/js 180 KB",
     "/assets/sq/w960/a1e72c79caf8d489.webp 171 KB",
-    "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/fonts/fontawesome-webfont.woff2 76 KB"
+    "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/fonts/fontawesome-webfont.woff2 76 KB",
+    "/assets/site5.css 40 KB"
    ],
    "tips": [
-    "Properly size images (~600ms)",
-    "Reduce unused CSS (~300ms)"
+    "Properly size images (~450ms)"
    ]
   },
   {
    "page": "/join-staff/",
-   "score": 78,
-   "lcp": 3941.8624999999993,
-   "cls": 0.1270270455234608,
-   "tbt": 43.5,
-   "fcp": 2887.5142499999997,
-   "bytes": 695148,
+   "score": 87,
+   "lcp": 3909.8450999999995,
+   "cls": 0.04552599904102084,
+   "tbt": 0,
+   "fcp": 1546.7770999999998,
+   "bytes": 674792,
    "lcpEl": "",
    "big": [
-    "https://www.googletagmanager.com/gtag/js 180 KB",
     "/assets/img/wfull/vow-god.webp 178 KB",
+    "/assets/img/wfull/vow-neighbor.webp 170 KB",
     "/assets/img/w960/join-header-7.webp 147 KB"
    ],
-   "tips": [
-    "Reduce unused CSS (~300ms)",
-    "Properly size images (~300ms)"
-   ]
+   "tips": []
   },
   {
    "page": "/teams/",
-   "score": 83,
-   "lcp": 3392.6069,
-   "cls": 0.1388652967139103,
-   "tbt": 47.5,
-   "fcp": 2480.4592000000002,
-   "bytes": 840398,
+   "score": 99,
+   "lcp": 1991.5175499999998,
+   "cls": 0.046039848254410626,
+   "tbt": 0,
+   "fcp": 1546.4077999999997,
+   "bytes": 645918,
    "lcpEl": "",
    "big": [
-    "https://www.googletagmanager.com/gtag/js 180 KB",
     "/assets/img/w960/team-serve-7.webp 174 KB",
-    "/assets/img/w960/team-cross.webp 163 KB"
+    "/assets/img/w960/team-cross.webp 163 KB",
+    "/assets/img/w960/team-juggle.webp 66 KB"
    ],
-   "tips": [
-    "Reduce unused CSS (~310ms)"
-   ]
+   "tips": []
   },
   {
    "page": "/volunteer/",
-   "score": 84,
-   "lcp": 3203.1021999999994,
-   "cls": 0.1240789985343995,
-   "tbt": 59.5,
-   "fcp": 2734.9585,
-   "bytes": 1214307,
+   "score": 98,
+   "lcp": 2308.8415,
+   "cls": 0.04683297531345407,
+   "tbt": 0,
+   "fcp": 1555.1402,
+   "bytes": 1019833,
    "lcpEl": "",
    "big": [
-    "https://www.googletagmanager.com/gtag/js 180 KB",
     "/assets/sq/w960/cf1257c88cc08cb7.webp 149 KB",
-    "/assets/sq/w960/1b7c946b3a1064a0.webp 121 KB"
+    "/assets/sq/w960/1b7c946b3a1064a0.webp 121 KB",
+    "/assets/sq/w960/064798e2ec2bf348.webp 109 KB"
    ],
-   "tips": [
-    "Reduce unused CSS (~300ms)"
-   ]
+   "tips": []
   },
   {
    "page": "/newsletter/",
-   "score": 88,
-   "lcp": 1809.0561999999998,
-   "cls": 0.219580234168806,
-   "tbt": 96.99999999999909,
-   "fcp": 1523.6172000000001,
-   "bytes": 1182761,
+   "score": 93,
+   "lcp": 1546.0985999999998,
+   "cls": 0.15629522948090738,
+   "tbt": 0,
+   "fcp": 1546.0985999999998,
+   "bytes": 988658,
    "lcpEl": "",
    "big": [
     "https://www.gstatic.com/recaptcha/releases/DqDoLJqJmjhqr0vRwNZ2MCHA/recaptcha__en.js 353 KB",
-    "https://www.googletagmanager.com/gtag/js 180 KB",
-    "https://www.googletagmanager.com/gtm.js 125 KB"
+    "https://www.googletagmanager.com/gtm.js 125 KB",
+    "https://www.tfaforms.com/wForms/3.11/js/wforms.js 87 KB"
    ],
    "tips": []
   },
   {
    "page": "/privacy/",
-   "score": 90,
-   "lcp": 2730.1218499999995,
-   "cls": 0.07995927915607673,
-   "tbt": 50.5,
-   "fcp": 2730.1218499999995,
-   "bytes": 345228,
+   "score": 99,
+   "lcp": 1546.7522,
+   "cls": 0.020123137924972313,
+   "tbt": 0,
+   "fcp": 1546.7522,
+   "bytes": 150734,
    "lcpEl": "",
    "big": [
-    "https://www.googletagmanager.com/gtag/js 180 KB",
     "/assets/site5.css 40 KB",
-    "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2 35 KB"
+    "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2 35 KB",
+    "https://fonts.gstatic.com/s/librecaslontext/v5/DdT678IGsGw1aF1JU10PUbTvNNaDMfq95-BDGjG2u9s.woff2 19 KB"
    ],
    "tips": []
   }
