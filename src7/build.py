@@ -1527,7 +1527,7 @@ give = f'''
       <li>Giving to a staff member’s ministry? You can give here too. Gifts for students can’t be sent to YWAM SF directly.</li>
     </ul>
     <div class="accred"><p>We’re financially accredited by national accountability organizations: the Evangelical Council for Financial Accountability (ECFA) and GuideStar.</p>
-      <div class="accred-row"><a href="https://www.ecfa.org/MemberProfile.aspx?ID=44830" target="_blank" rel="noopener" title="ECFA member profile"><img src="https://images.squarespace-cdn.com/content/v1/56e87b56d51cd42c04a4fd37/1590528867339-9BOXJ8YIET74252Z86KB/ECFA_small.png" alt="ECFA accredited: view our member profile" width="72" height="72" loading="lazy"></a><a href="https://www.guidestar.org/profile/94-3218675" target="_blank" rel="noopener" title="GuideStar profile"><img src="https://widgets.candid.org/TransparencySeal/8419074/svg" alt="GuideStar Transparency Seal: view our profile" width="88" height="88" loading="lazy"></a></div></div>
+      <div class="accred-row"><a href="https://www.ecfa.org/MemberProfile.aspx?ID=44830" target="_blank" rel="noopener" title="ECFA member profile"><img src="https://images.squarespace-cdn.com/content/v1/56e87b56d51cd42c04a4fd37/1590528867339-9BOXJ8YIET74252Z86KB/ECFA_small.png" alt="ECFA accredited: view our member profile" width="72" height="72" loading="lazy"></a><a class="accred-text" href="https://www.guidestar.org/profile/94-3218675" target="_blank" rel="noopener"><b>GuideStar</b><span>by Candid · view our profile ↗</span></a></div></div>
     <p class="form-help">Questions? Email <a href="mailto:{EMAIL}">{EMAIL}</a> or call <a href="{TEL}">{PHONE}</a>.</p>
   </aside>
   <div class="form-frame cnp-frame">

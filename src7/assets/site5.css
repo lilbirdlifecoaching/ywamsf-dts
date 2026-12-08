@@ -2083,3 +2083,9 @@ html.su-pop-on,html.su-pop-on body{overflow:hidden}
 .form-note ul{margin:0 0 20px;padding-left:20px}.form-note li{margin:4px 0}
 .form-note a:not(.btn){color:#00738B}
 .form-note-small{font-size:14px;color:#5b6b70;margin:14px 0 0}
+
+/* round 7-57: GuideStar shown as a text button (Candid's seal image stopped loading, Dec 2026) */
+.accred-row a.accred-text{display:flex;flex-direction:column;justify-content:center;line-height:1.25;padding:12px 16px;border:1px solid #E2DFDE;border-radius:10px;color:#24373D;text-decoration:none;min-height:72px;box-sizing:border-box}
+.accred-row a.accred-text b{font-size:17px;letter-spacing:.01em}
+.accred-row a.accred-text span{font-size:13px;color:#00738B;margin-top:3px}
+.accred-row a.accred-text:hover{border-color:#01BCDE;background:#F4F2F1}
