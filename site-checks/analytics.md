@@ -1,4 +1,4 @@
-# Analytics report: week to 2026-12-06
+# Analytics report: week to 2026-12-13
 
 ywamsanfrancisco.org · San Francisco time · from Google Analytics 4, Google Search Console and Cloudflare Web Analytics. The team’s own browsers, the admin’s previews and automated checks are not counted (since Dec 4 2026).
 
@@ -8,18 +8,18 @@ Sources: Google Analytics: ok · Search Console: ok · Cloudflare: ok
 
 | Measure | Last 7 days | 7 days before | Change |
 |---|---|---|---|
-| Visitors | 285 | 277 | +3% |
-| Pages viewed | 605 | 669 | −10% |
-| Time on the site per visitor | 37s | 36s | +3% |
-| Engaged visits (stayed 10s+, 2+ pages or acted) | 95% | 97% | −2 pts |
-| Volunteer sign-up clicks | 18 | 9 | +100% |
-| Give clicks | 13 | 15 | −13% |
-| DTS application clicks | 6 | 4 | +50% |
-| Email / phone clicks | 5 | 5 | 0% |
-| Clicks from Google | 71 | 50 | +42% |
-| Times shown in Google | 1960 | 1778 | +10% |
-| Average spot in Google results | 15.1 | 15.5 | lower is better |
-| Visits (Cloudflare, ad-blockers included) | 758 | – | – |
+| Visitors | 270 | 320 | −16% |
+| Pages viewed | 553 | 667 | −17% |
+| Time on the site per visitor | 32s | 36s | −11% |
+| Engaged visits (stayed 10s+, 2+ pages or acted) | 93% | 95% | −2 pts |
+| Volunteer sign-up clicks | 29 | 19 | +53% |
+| Give clicks | 27 | 14 | +93% |
+| DTS application clicks | 6 | 6 | 0% |
+| Email / phone clicks | 12 | 5 | +140% |
+| Clicks from Google | 87 | 71 | +23% |
+| Times shown in Google | 1708 | 1960 | −13% |
+| Average spot in Google results | 14.6 | 15.1 | lower is better |
+| Visits (Cloudflare, ad-blockers included) | 441 | – | – |
 
 ## Pages over the last 30 days
 
@@ -27,72 +27,78 @@ Most viewed, with how long people stayed and the share of engaged visits.
 
 | Page | Views | Visitors | Time per visitor | Engaged |
 |---|---|---|---|---|
-| / | 484 | 258 | 28s | 97% |
-| /volunteer/ | 85 | 64 | 38s | 99% |
-| /about/people/ | 82 | 61 | 36s | 96% |
-| /give/ | 80 | 58 | 13s | 94% |
-| /ellis-room/ | 76 | 50 | 54s | 94% |
-| /dts/ | 60 | 33 | 28s | 96% |
-| /blog/ | 55 | 49 | 2s | 100% |
-| /volunteer | 54 | 24 | 45s | 98% |
-| /teams/ | 53 | 33 | 52s | 91% |
-| /about/ | 45 | 34 | 26s | 95% |
-| /contact/ | 40 | 31 | 17s | 97% |
-| /about/news/ | 26 | 20 | 16s | 100% |
-| /dts/apply/ | 24 | 10 | 39s | 92% |
-| /dts | 22 | 17 | 18s | 100% |
-| /join-staff/ | 21 | 18 | 22s | 100% |
+| / | 635 | 342 | 24s | 97% |
+| /volunteer/ | 163 | 116 | 38s | 93% |
+| /give/ | 130 | 80 | 13s | 94% |
+| /about/people/ | 114 | 87 | 36s | 93% |
+| /ellis-room/ | 105 | 70 | 55s | 94% |
+| /dts/ | 96 | 60 | 39s | 95% |
+| /blog/ | 82 | 76 | 1s | 100% |
+| /teams/ | 76 | 47 | 58s | 93% |
+| /about/ | 72 | 49 | 27s | 97% |
+| /contact/ | 52 | 43 | 17s | 98% |
+| /about/news/ | 33 | 27 | 14s | 100% |
+| /volunteer | 32 | 15 | 59s | 96% |
+| /about/resources/ | 30 | 25 | 10s | 100% |
+| /dts/apply/ | 27 | 12 | 42s | 93% |
+| /join-staff/ | 25 | 22 | 23s | 100% |
 
 ### Pages where people leave quickest (15+ views)
 
 | Page | Views | Time per visitor | Engaged |
 |---|---|---|---|
-| /teams/ | 53 | 52s | 91% |
-| /newsletter/ | 17 | 5s | 92% |
-| /dts/apply/ | 24 | 39s | 92% |
-| /give/ | 80 | 13s | 94% |
-| /ellis-room/ | 76 | 54s | 94% |
-| /about/ | 45 | 26s | 95% |
+| /about/people/ | 114 | 36s | 93% |
+| /volunteer/ | 163 | 38s | 93% |
+| /dts/apply/ | 27 | 42s | 93% |
+| /teams/ | 76 | 58s | 93% |
+| /give/ | 130 | 13s | 94% |
+| /ellis-room/ | 105 | 55s | 94% |
 
 ## How people find the site (30 days, visits)
 
-- Direct: 534
-- Organic Search: 238
-- Referral: 53
-- Organic Social: 18
-- AI Assistant: 13
-- Unassigned: 2
+- Direct: 760
+- Organic Search: 325
+- Referral: 63
+- Organic Social: 24
+- AI Assistant: 10
+- Unassigned: 3
 - Email: 1
+- Paid Search: 1
 
-Top websites sending visitors: google 225, chatgpt.com 13, ywamembers.org 13, sgtmissions.managedmissions.com 12, m.facebook.com 10, epicsf.com 6, duckduckgo 5, bing 4
+Top websites sending visitors: google 303, bing 14, sgtmissions.managedmissions.com 13, chatgpt.com 10, ywamembers.org 10, m.facebook.com 9, gold-pug-zj59.squarespace.com 8, epicsf.com 6
 
-Devices: desktop 66%, mobile 34%, tablet 0% · Top cities: San Francisco, Ashburn, San Jose, Singapore, Hong Kong, Frankfurt am Main
+Devices: desktop 65%, mobile 34%, tablet 0% · Top cities: San Francisco, Ashburn, Singapore, San Jose, Hong Kong, Frankfurt am Main
 
 ## Google searches (last 28 days, Search Console runs ~2 days behind)
 
 | Search | Clicks | Shown | Click rate | Avg spot | Page Google shows |
 |---|---|---|---|---|---|
-| ywam san francisco | 34 | 391 | 9% | 1.7 | / |
-| ywam sf | 17 | 92 | 18% | 2.4 | / |
-| youth with a mission san francisco | 3 | 4 | 75% | 4.5 | / |
-| ywam | 1 | 38 | 3% | 17.3 | / |
-| ywam california | 1 | 8 | 13% | 2.4 | / |
+| ywam san francisco | 56 | 651 | 9% | 1.7 | / |
+| ywam sf | 30 | 205 | 15% | 2.1 | / |
+| youth with a mission san francisco | 4 | 17 | 24% | 3.8 | / |
+| ywam | 2 | 199 | 1% | 10.7 | / |
+| ywam california | 1 | 16 | 6% | 2.1 | / |
+| biggest ywam bases | 1 | 10 | 10% | 4.2 | /multiplication-through-simplicity |
+| yyam | 1 | 4 | 25% | 8.5 | / |
+| ywam dts usa | 1 | 3 | 33% | 33.0 | /dts/ |
+| apply for a training program | 1 | 2 | 50% | 1.5 | /dts/ |
 | tenderloin | 1 | 1 | 100% | 2.0 | / |
-| discipleship training school | 0 | 43 | 0% | 35.0 | /blog/2026/7/15/why-a-discipleship-training-school-can-change-your-life |
-| list of unreached people groups | 0 | 29 | 0% | 14.7 | /unreached-people-groups |
-| food pantry near me | 0 | 26 | 0% | 11.0 | /foodpantry |
-| free food pantry san francisco | 0 | 22 | 0% | 18.9 | /foodpantry |
-| food services - chicken for food banks in san francisco, california | 0 | 19 | 0% | 35.2 | /foodpantry |
-| crossroads discipleship training school | 0 | 17 | 0% | 25.1 | /blog/2026/7/15/why-a-discipleship-training-school-can-change-your-life |
-| 357 ellis street san francisco | 0 | 16 | 0% | 5.5 | / |
-| churches in san francisco | 0 | 14 | 0% | 24.8 | /religious-places-of-san-francisco |
-| cost for ywam discipleship training school | 0 | 14 | 0% | 17.3 | /dts |
+| youth on a mission | 1 | 1 | 100% | 4.0 | / |
+| ywca food pantry | 1 | 1 | 100% | 1.0 | / |
+| 357 ellis street san francisco | 0 | 78 | 0% | 4.7 | / |
+| discipleship training school | 0 | 69 | 0% | 33.9 | /blog/2026/7/15/why-a-discipleship-training-school-can-change-your-life |
+| free food pantry san francisco | 0 | 27 | 0% | 19.6 | /foodpantry |
 
 ### Close to the top of Google (spot 4–20, shown 15+ times): a better page or title could win these
 
-- “ywam”: spot 17.3, shown 38 times, 1 clicks → /
-- “list of unreached people groups”: spot 14.7, shown 29 times, 0 clicks → /unreached-people-groups
+- “ywam”: spot 10.7, shown 199 times, 2 clicks → /
+- “357 ellis street san francisco”: spot 4.7, shown 78 times, 0 clicks → /
+- “free food pantry san francisco”: spot 19.6, shown 27 times, 0 clicks → /foodpantry
 - “food pantry near me”: spot 11.0, shown 26 times, 0 clicks → /foodpantry
-- “free food pantry san francisco”: spot 18.9, shown 22 times, 0 clicks → /foodpantry
-- “357 ellis street san francisco”: spot 5.5, shown 16 times, 0 clicks → /
+- “cost for ywam discipleship training school”: spot 18.9, shown 19 times, 0 clicks → /dts/
+- “food bank near me”: spot 12.1, shown 15 times, 0 clicks → /foodpantry
+
+### Seen high in Google but rarely clicked: improve the search title or description (admin → Search & sharing)
+
+- “357 ellis street san francisco”: spot 4.7, 0% click rate → /
 
