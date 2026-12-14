@@ -189,11 +189,17 @@ r = await call('POST', '/upload', { name: 'x.svg', data: png }, admin); assert.e
 const m1 = mails.length;
 r = await call('POST', '/auth/forgot', { email: 'nobody@example.org' }); assert.equal(r.ok, true); assert.equal(mails.length, m1); ok('unknown email: same answer, no email (doesn’t reveal who has access)');
 r = await call('POST', '/auth/forgot', { email: 'ange@example.org' }); const rt = linkFrom(mails.at(-1), 'reset'); ok('“Forgot password?” emails a reset link');
+r = await call('POST', '/auth/reset-info', { token: rt }); assert.ok(r.name); assert.ok(r.minutesLeft > 100 && r.minutesLeft <= 120); ok('reset link can be checked before choosing a password');
+r = await call('POST', '/auth/reset-info', { token: 'x'.repeat(43) }); assert.equal(r.status, 400); ok('a made-up reset link is refused');
 r = await call('POST', '/auth/reset', { token: rt, password: 'brand new pass 9' }); assert.ok(r.token); ok('new password set from the link');
 r = await call('GET', '/me', null, editor); assert.equal(r.status, 401); ok('resetting signs out old sessions');
 r = await call('POST', '/auth/login', { email: 'ange@example.org', password: 'ange password 1' }); assert.equal(r.status, 401);
 r = await call('POST', '/auth/login', { email: 'ange@example.org', password: 'brand new pass 9' }); const editor2 = r.token; assert.ok(editor2); ok('old password stops working, new one works');
 r = await call('POST', '/auth/reset', { token: rt, password: 'another pass 99' }); assert.equal(r.status, 400); ok('reset link works only once');
+r = await call('POST', '/auth/reset-info', { token: rt }); assert.equal(r.status, 400); ok('a used reset link shows as not working before typing a password');
+r = await call('POST', '/auth/forgot', { email: 'ange@example.org' }); const rtOld = linkFrom(mails.at(-1), 'reset');
+r = await call('POST', '/auth/forgot', { email: 'ange@example.org' }); const rtNew = linkFrom(mails.at(-1), 'reset');
+r = await call('POST', '/auth/reset-info', { token: rtOld }); assert.equal(r.status, 400); r = await call('POST', '/auth/reset-info', { token: rtNew }); assert.ok(r.name); ok('asking again turns off the earlier reset link');
 
 // lockout
 for (let i = 0; i < 8; i++) await call('POST', '/auth/login', { email: 'sam@example.org', password: 'nope nope nope' });

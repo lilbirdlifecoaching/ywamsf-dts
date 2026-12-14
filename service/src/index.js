@@ -324,6 +324,14 @@ route('POST', '/auth/reset', async (req, env, body) => {
   return { token: await newSession(env, u), user: publicUser(u) };
 });
 
+// Lets the admin page check a reset link before the person types a new password (doesn't use the link up).
+route('POST', '/auth/reset-info', async (req, env, body) => {
+  const link = await useLink(env, body.token, 'reset');
+  const u = await env.DB.prepare('SELECT name, disabled FROM users WHERE id = ?').bind(link.user_id).first();
+  if (!u || u.disabled) fail(400, 'This reset link has expired or was already used. Ask for a new one.');
+  return { name: u.name, minutesLeft: Math.max(1, Math.floor((link.expires - now()) / 60)) };
+});
+
 route('POST', '/auth/invite-info', async (req, env, body) => {
   const link = await useLink(env, body.token, 'invite');
   const u = await env.DB.prepare('SELECT * FROM users WHERE id = ?').bind(link.user_id).first();

@@ -259,7 +259,7 @@
     var body = h('div', null, h('form', { onsubmit: function (e) {
       e.preventDefault(); err.textContent = ''; busy(btn, true, 'Sending…');
       api('POST', '/auth/forgot', { email: email.value }).then(function () {
-        body.textContent = ''; body.appendChild(h('p', { class: 'okmsg', text: 'Check your email.' })); body.appendChild(h('p', { text: 'If ' + email.value + ' has access, a link to choose a new password is on its way. It works for 2 hours. (Check your spam folder too.)' }));
+        body.textContent = ''; body.appendChild(h('p', { class: 'okmsg', text: 'Check your email.' })); body.appendChild(h('p', { text: 'If ' + email.value + ' has access, an email called “Reset your YWAM SF admin password” is on its way (or, if you never finished setting up, “Your YWAM SF admin invitation”). Its link works for 2 hours, and only the newest email’s link works. Check your spam folder too.' }));
       }).catch(function (e) { busy(btn, false, 'Email me a reset link'); err.textContent = e.message; });
     } }, field('Your email', email), err, btn));
     mount(gate([h('span', { class: 'kick', text: 'Forgot password' }), h('h1', { text: 'Reset your password.' }), h('p', { text: 'We’ll email you a link to choose a new one.' }), body,
@@ -276,12 +276,28 @@
       if (pw.value !== pw2.value) { err.textContent = 'The two passwords don’t match.'; return; }
       busy(btn, true, 'Saving…');
       submit(pw.value, name ? name.value : '').catch(function (e) { busy(btn, false, btnText); err.textContent = e.message; });
-    } }, intro, name ? field('Your name', name, 'Shown on every change you make.') : null, field('New password', pw, 'At least 10 characters. A short sentence or four random words works well.'), field('New password again', pw2), err, btn);
+    } }, intro, name ? field('Your name', name, 'Shown on every change you make.') : null, field('New password', pw, 'At least 10 characters. Don’t include your name, and don’t start it with “ywam”, “password”, “letmein” or “1234”. A short sentence or four random words works well.'), field('New password again', pw2), err, btn);
   }
   function afterSignIn(r, msg) { startSession(r); return api('GET', '/me').then(function (m) { WAITING = m.waiting || {}; showApp('overview'); toast(msg); }); }
   function showReset(token) {
-    mount(gate([h('span', { class: 'kick', text: 'New password' }), h('h1', { text: 'Choose a new password.' }),
-      newPasswordForm(null, 'Save and sign in', function (pw) { return api('POST', '/auth/reset', { token: token, password: pw }).then(function (r) { return afterSignIn(r, 'Password changed. You’re signed in.'); }); })]));
+    // Check the link first, so nobody types a new password twice only to hear the link has expired.
+    mount(gate([h('p', { class: 'loading', text: 'Checking your link…' })]));
+    api('POST', '/auth/reset-info', { token: token }).catch(function (e) {
+      if (e.status === 404 || e.status === 0) return {};   // service not updated yet, or offline: just show the form
+      throw e;
+    }).then(function (inf) {
+      var first = String(inf.name || '').split(' ')[0];
+      var left = inf.minutesLeft >= 60 ? 'about ' + Math.round(inf.minutesLeft / 60) + (Math.round(inf.minutesLeft / 60) === 1 ? ' hour' : ' hours') : inf.minutesLeft + (inf.minutesLeft === 1 ? ' minute' : ' minutes');
+      mount(gate([h('span', { class: 'kick', text: 'New password' }), h('h1', { text: 'Choose a new password' + (first ? ', ' + first : '') + '.' }),
+        inf.minutesLeft ? h('p', { text: 'This link works for ' + left + ' more.' }) : null,
+        newPasswordForm(null, 'Save and sign in', function (pw) { return api('POST', '/auth/reset', { token: token, password: pw }).then(function (r) { return afterSignIn(r, 'Password changed. You’re signed in.'); }); })]));
+    }).catch(function (e) {
+      mount(gate([h('span', { class: 'kick', text: 'New password' }), h('h1', { text: 'This link doesn’t work' }),
+        h('p', { text: e.message }),
+        h('p', { text: 'Reset links work for 2 hours, and only the newest one works: asking again turns off the earlier links.' }),
+        h('button', { class: 'btn', type: 'button', text: 'Email me a new link', onclick: function () { showForgot(''); } }),
+        h('p', { class: 'gate-foot' }, h('button', { class: 'link', type: 'button', text: '← Back to sign in', onclick: function () { showLogin(); } }))]));
+    });
   }
   function showInvite(token) {
     mount(gate([h('p', { class: 'loading', text: 'Checking your invitation…' })]));
