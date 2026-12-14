@@ -88,6 +88,9 @@ Claude project **"Ange YWAM"** as `claude/ywam-sf-website-work-log.md`. Read it 
   branch (`analyticsReportMarkdown()` in analytics.js); the scheduled site check reads it.
   Admin dashboard: headline numbers are GA4 only (time = GA4 average engagement time per active user, foreground only);
   "Clicks from Google" is Search Console; Cloudflare is the second chart line (and the fallback if GA4 isn't connected).
+- **DTS Apply hidden (Dec 14 2026):** settings.json `hide_dts_apply` (admin → Settings) = `HIDE_APPLY` in src7/build.py: every Apply
+  button/link on the DTS page, board, readiness card, FAQ, chat and quiz points to the inquiry form instead (live); /dts/apply/ shows
+  "email us for now". Untick when the application form is ready. (Replaced `show_dts_forms_note`, which hid both forms.)
 - **Announcements (Nov 23 2026):** `content/banner.json` = `{items: [{text, link_text, link_url, from_date,
   from_part ''|morning|afternoon|evening, to_date, to_part morning|afternoon|evening, off}]}` (morning 6–12, afternoon 12–17,
   evening 17–24, SF time). `banner_html()` writes every not-ended item as a `.ann` with data-from/data-to; site5.js shows the one

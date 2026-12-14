@@ -73,8 +73,8 @@ var DIMS={hunger:"Hunger for God",presence:"Presence",witness:"Gentle witness",t
 
 var OUT={
  yes:{badge:"Pull up a chair",title:"This sounds like <em>your season.</em>",
-  body:"Your answers say you're hungry, willing to be close to real need, and ready to share life with others. That's the heart of a DTS on Ellis Street. The next step is simple: apply, and a real person will get back to you.",
-  steps:[["Apply for "+DTSI.month,"Starts "+DTSI.start+" · 5 months · Tenderloin + outreach",LINKS.apply],["Talk to the DTS team first","Email dts@ywamsanfrancisco.org","mailto:"+LINKS.email],["Read what DTS is like","Stories from the school",LINKS.blog]]},
+  body:"Your answers say you're hungry, willing to be close to real need, and ready to share life with others. That's the heart of a DTS on Ellis Street. The next step is simple: "+(DTSI.noapply?"send us an inquiry":"apply")+", and a real person will get back to you.",
+  steps:[[(DTSI.noapply?"Ask about ":"Apply for ")+DTSI.month,"Starts "+DTSI.start+" · 5 months · Tenderloin + outreach",LINKS.apply],["Talk to the DTS team first","Email dts@ywamsanfrancisco.org","mailto:"+LINKS.email],["Read what DTS is like","Stories from the school",LINKS.blog]]},
  see:{badge:"Come and see",title:"Something's stirring. <em>Come and see.</em>",
   body:"There's real desire here, and a few places where you'd be stretched. That's normal — and the best way to discern is to taste the life before you commit to it. Spend a Sunday with us or serve a shift, then decide.",
   steps:[["Serve a shift with us","Food pantry, Ellis Room, hot chocolate on the street",LINKS.volunteer],["Try a Mission Adventure","A shorter taste of urban mission in SF",LINKS.ma],["Have a no-pressure conversation","We'd love to hear your story","mailto:"+LINKS.email]]},

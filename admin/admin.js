@@ -496,7 +496,7 @@
     intro: 'Turn any section of any page on or off. A hidden section keeps its content, so you can turn it back on any time.',
     fields: [{ k: 'show_testimonial_placeholders', l: 'DTS page: show the student testimonials section even before real testimonials are added', t: 'bool' },
       { k: 'show_ellis_stories', l: 'Ellis Room page: show the example neighbor stories', t: 'bool' },
-      { k: 'show_dts_forms_note', l: 'DTS forms not ready yet: hide the application and inquiry forms and ask people to email instead (untick when the forms are working)', t: 'bool' }] });
+      { k: 'hide_dts_apply', l: 'DTS application not ready yet: hide the Apply buttons (they point to the inquiry form instead, which stays live) and ask people to email to apply (untick when the application form is working)', t: 'bool' }] });
   SECTIONS.forEach(function (s) { if (s.id === 'settings') s.fields = s.fields.filter(function (f) { return !/^show_/.test(f.k); }); if (s.id === 'banner') s.intro = 'A slim bar that scrolls across the top of every page, for closures, big events or a call for volunteers.'; });
   SECTIONS = SECTIONS.filter(function (s) { return s.id !== 'editors'; });
 

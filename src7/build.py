@@ -220,7 +220,10 @@ SIGNUP = DTS_APPLY   # Sign Me Up buttons go straight to the DTS application
 TEAM_FORM = lnk(S.get('team_booking_url'), 'https://www.tfaforms.com/4652564')
 DTS_INQUIRY_FORM = lnk(S.get('dts_inquiry_url'), 'https://www.tfaforms.com/4827504')
 DTS_APPLICATION_FORM = lnk((NX or {}).get('apply_url') or S.get('dts_application_url'), 'https://www.tfaforms.com/4827904')
-NX_APPLY = 'apply/'      # YWAM 7: the application is embedded at /dts/apply/, the inquiry at /dts/inquire/
+# Dec 14 2026: while the online application is being finished, admin → Settings → "Hide the DTS Apply buttons" (settings.json
+# hide_dts_apply) points every Apply button/link at the inquiry form instead; /dts/apply/ shows "email us for now". The inquiry form stays live.
+HIDE_APPLY = bool(S.get('hide_dts_apply'))
+NX_APPLY = 'inquire/' if HIDE_APPLY else 'apply/'      # YWAM 7: the application is embedded at /dts/apply/, the inquiry at /dts/inquire/
 LIVE = 'https://www.ywamsanfrancisco.org'
 # Shifts with their own sign-up form (keyed by shift title, lower case). Used on the Volunteer page, the Ellis Room schedule and in the chat.
 VOLUNTEER_FORM = 'https://tl-connect-volunteer-stewardship.replit.app/'   # Tenderloin Connect's sign-up form (Nov 2026: only TL Connect uses it; other shifts sign up by email)
@@ -1083,10 +1086,9 @@ DTS_RES = f'''<section class="pad deeper" id="go-deeper"><div class="wrap">
   <p class="deeper-foot rv"><a href="../about/resources/">See the full resource library →</a></p>
 </div></section>'''
 # ---------------------------------------------------------------- DTS APPLY + INQUIRE (FormAssembly forms, embedded)
-# While the team finishes the online DTS forms (Nov 30 2026), the application and inquiry pages show an "email us for now" box
-# instead of the form. Admin → Show or hide sections → "DTS application and inquiry: email us for now" (settings.json
-# show_dts_forms_note); turn it off and the forms come back.
-DTS_FORMS_NOTE = bool(S.get('show_dts_forms_note'))
+# While the team finishes the online application (since Dec 14 2026 only the application; the inquiry form is live), the
+# application page shows an "email us for now" box instead of the form: settings.json hide_dts_apply (see HIDE_APPLY).
+DTS_FORMS_NOTE = HIDE_APPLY   # Dec 14 2026: only the application shows the note now; the inquiry form is live
 def email_note(kind, include):
     from urllib.parse import quote
     subj = 'DTS ' + kind + (' (' + NX['_s'].strftime('%B ') + str(NX['_s'].year) + ' school)' if NX else '')
@@ -1137,8 +1139,8 @@ applyp = form_page('DTS · Application' + ((' · ' + drange(NX['_s'], NX['_e']))
 inquirep = form_page('DTS · Inquiry', 'Curious about the <em>DTS?</em>',
     'Tell us a little about you and a DTS staff member will be in touch to answer your questions. This isn’t the application.',
     '<div class="prep"><b>Takes about a minute</b><ul><li>Name, email, phone and where you are in the world.</li><li>Which school you’re interested in.</li></ul></div>',
-    DTS_INQUIRY_FORM, 'YWAM San Francisco DTS inquiry', 'Ready to apply? <a href="../apply/">Start your application</a>.', 1150,
-    note=email_note('Inquiry', ['Your name, phone number and where you are in the world', 'Which school you’re interested in', 'Any questions you have']) if DTS_FORMS_NOTE else None)
+    DTS_INQUIRY_FORM, 'YWAM San Francisco DTS inquiry', '' if HIDE_APPLY else 'Ready to apply? <a href="../apply/">Start your application</a>.', 1150,
+    note=None)
 NEWSLETTER_FORM = 'https://www.tfaforms.com/4947313'
 newsp = form_page('Newsletter', 'Stay close to <em>Ellis Street.</em>',
     'Sign up for our newsletters, event invites and ministry updates: stories from the Tenderloin and ways to pray, serve and give.',
@@ -1204,8 +1206,8 @@ TESTI_SEC = ('''<section class="pad"><div class="wrap"><div class="rv" style="ma
   <div class="testis">{testi}</div></div></section>'''.replace('{testi}', testi)) if TESTI_REAL or S.get('show_testimonial_placeholders') else ''
 COACH = 'mailto:' + DEMAIL + '?subject=I%E2%80%99d%20like%20to%20talk%20to%20a%20DTS%20coach'
 def _row(x):
-    st = 'In session' if x['_s'] <= TODAY else (t(x.get('status')) or 'Applications open')
-    href = 'apply/'   # YWAM 7: the embedded application page
+    st = 'In session' if x['_s'] <= TODAY else (('Inquiries open' if HIDE_APPLY and (not t(x.get('status')) or 'appl' in t(x.get('status')).lower()) else t(x.get('status'))) or 'Applications open')
+    href = NX_APPLY   # YWAM 7: the embedded application page (or the inquiry while Apply is hidden)
     return '  <tr data-days="" data-href="%s"><td><span class="flap">%s</span></td><td><span class="flap">%s</span></td><td>%s</td><td class="seats">%s</td><td><span class="status">%s</span></td></tr>' % (href, x['_s'].strftime('%b ').upper() + str(x['_s'].day) + ' ' + str(x['_s'].year), t(x.get('name') or 'Discipleship Training School').upper(), x['_e'].strftime('%b ').upper() + str(x['_e'].day) + ' ' + str(x['_e'].year), ('<span class="flap">%d LEFT</span>' % int(num(x.get('spots')))) if num(x.get('spots')) > 0 and x['_s'] > TODAY else '—', st)
 DTS_ROWS = '\n'.join(_row(x) for x in ACTIVE) or '  <tr data-days=""><td><span class="flap">COMING SOON</span></td><td><span class="flap">DISCIPLESHIP TRAINING SCHOOL</span></td><td></td><td class="seats">—</td><td><span class="status">Dates TBA</span></td></tr>'
 if NX:
@@ -1215,7 +1217,8 @@ if NX:
     COUNTDOWN_CLOSE = ''
 else:
     COUNTDOWN_OPEN = '<div class="countdown" hidden aria-live="off">'; COUNTDOWN_CLOSE = ''
-BOARD_NOTE = ('Tap a school to apply.' if len(UPCOMING) > 1 else 'Tap the school to apply. More dates coming soon.') if UPCOMING else 'New dates coming soon. Email ' + DEMAIL + ' to hear first.'
+_TAPV = 'ask about it' if HIDE_APPLY else 'apply'
+BOARD_NOTE = (('Tap a school to %s.' % _TAPV) if len(UPCOMING) > 1 else ('Tap the school to %s. More dates coming soon.' % _TAPV)) if UPCOMING else 'New dates coming soon. Email ' + DEMAIL + ' to hear first.'
 _FQ = load('faq.json')
 PARENTS = ''.join('<details><summary>%s</summary><p>%s</p></details>' % (t(q.get('question')), t(q.get('answer'))) for q in _FQ.get('parents', []) if t(q.get('question')))
 PARENTS_INTRO = t(_FQ.get('parents_intro'))
@@ -1232,7 +1235,7 @@ FAQ_EXTRA_TOP = [
     ('Do I need ministry experience?', 'No. You don’t need years of ministry experience. You do need a heart that’s ready to learn, a faith you’re willing to put into practice and a desire to love people well.')]
 FAQ_EXTRA_END = [
     ('What happens on outreach?', 'You travel as a team for about two months to put what you’ve learned into practice, serving alongside local churches and ministries in cities around the world.'),
-    ('How do I apply?', 'Apply online. Set aside about 30–40 minutes: there are 7 short sections, and it helps to have your passport details, a pastor’s or church leader’s contact details, an emergency contact and your health insurance information ready. Not ready yet? Send an inquiry first and a DTS staff member will be in touch.')]
+    ('How do I apply?', 'Start by sending us an inquiry (it takes about a minute) and a DTS staff member will be in touch about next steps.' if HIDE_APPLY else 'Apply online. Set aside about 30–40 minutes: there are 7 short sections, and it helps to have your passport details, a pastor’s or church leader’s contact details, an emergency contact and your health insurance information ready. Not ready yet? Send an inquiry first and a DTS staff member will be in touch.')]
 _fq = [(t(x.get('question')), t(x.get('answer'))) for x in load('faq.json').get('questions', []) if t(x.get('question'))]
 _fq = [FAQ_OVERRIDE.get(q, (q, a)) for q, a in _fq]
 _fq = _fq[:1] + [x for x in FAQ_EXTRA_TOP if x[0] not in dict(_fq)] + _fq[1:] + [x for x in FAQ_EXTRA_END if x[0] not in dict(_fq)]
@@ -1240,9 +1243,10 @@ FAQ_LIST = _fq
 def _faqcol(items): return ''.join('<details><summary>%s</summary><p>%s</p></details>' % (q, a) for q, a in items)
 _half = (len(FAQ_LIST) + 1) // 2
 FAQ = '<div class="faq2"><div class="faq5">%s</div><div class="faq5">%s</div></div>' % (_faqcol(FAQ_LIST[:_half]), _faqcol(FAQ_LIST[_half:]))
-DTS_INFO = {'range': drange(NX['_s'], NX['_e']) if NX else 'over five months', 'cost': money(DTS_COST), 'month': (NX['_s'].strftime('%B ') + str(NX['_s'].year)) if NX else 'the next school', 'start': md(NX['_s']) if NX else 'soon', 'apply': NX_APPLY, 'email': DEMAIL}
+DTS_INFO = {'range': drange(NX['_s'], NX['_e']) if NX else 'over five months', 'cost': money(DTS_COST), 'month': (NX['_s'].strftime('%B ') + str(NX['_s'].year)) if NX else 'the next school', 'start': md(NX['_s']) if NX else 'soon', 'apply': NX_APPLY, 'noapply': HIDE_APPLY, 'email': DEMAIL}
 _sp = int(num(NX.get('spots'))) if NX and num(NX.get('spots')) > 0 else 0
 SPOTS = ('%d spots' % _sp) if _sp else ''
+READY_APPLY = ('<a class="rcard rv solid" href="inquire/"><small>03 · Inquire</small><b>Send an inquiry</b><span>Tell us a little about you and a DTS staff member will be in touch about next steps.</span><em>Inquire →</em></a>' if HIDE_APPLY else f'''<a class="rcard rv solid" href="apply/"><small>03 · Apply</small><b>{('Apply for ' + NX['_s'].strftime('%B')) if NX else 'Apply for DTS'}</b><span>{('Applications are open for the ' + NX['_s'].strftime('%B ') + str(NX['_s'].day) + ', ' + str(NX['_s'].year) + ' school' + (', with ' + SPOTS + '.' if SPOTS else '.')) if NX else 'New school dates are coming soon. Get in touch and we’ll let you know.'}</span><em>Apply now →</em></a>''')
 
 # YWAM 7: one tabbed section for home, the neighborhood (and the hard parts), the rhythm, FAQ and parents
 _places = [x for x in _LIFE.get('places', []) if t(x.get('title'))]
@@ -1290,14 +1294,14 @@ dts = f'''
   <table><thead><tr><th>Departs</th><th>School</th><th>Returns</th><th>Spots</th><th>Status</th></tr></thead><tbody>
 {DTS_ROWS}
   </tbody></table>
-  {COUNTDOWN_OPEN}<span class="cd-lab">Departs in</span><div class="cd-units"><div><b data-u="d">--</b><small>Days</small></div><div><b data-u="h">--</b><small>Hours</small></div><div><b data-u="m">--</b><small>Minutes</small></div><div><b data-u="s">--</b><small>Seconds</small></div></div><a class="cd-cta" href="{NX_APPLY}">Apply now →</a></div>{COUNTDOWN_CLOSE}</div>
+  {COUNTDOWN_OPEN}<span class="cd-lab">Departs in</span><div class="cd-units"><div><b data-u="d">--</b><small>Days</small></div><div><b data-u="h">--</b><small>Hours</small></div><div><b data-u="m">--</b><small>Minutes</small></div><div><b data-u="s">--</b><small>Seconds</small></div></div><a class="cd-cta" href="{NX_APPLY}">{'Inquire now →' if HIDE_APPLY else 'Apply now →'}</a></div>{COUNTDOWN_CLOSE}</div>
   <p class="board-note">{BOARD_NOTE}</p></div>
     <dl class="facts">{('<div><dt>Spots</dt><dd>' + str(_sp) + ' available</dd></div>') if _sp else ''}<div><dt>Dates</dt><dd>{drange(NX['_s'], NX['_e']) if NX else 'Coming soon'}</dd></div><div><dt>Length</dt><dd>About 5 months</dd></div><div><dt>Cost</dt><dd>{money(DTS_COST)} USD</dd></div><div><dt>Where</dt><dd>{ADDR}</dd></div></dl>
   </div>
   <div class="rv heart-copy">
     <p>A Discipleship Training School (DTS) is five months to grow in your relationship with God by putting your faith into practice: three months of training here in the Tenderloin, two months of outreach in the cities of the world, then a debrief to send you into whatever comes next.</p>
     <p>This is discipleship with your feet on the ground. You’ll learn alongside people who have spent years serving this neighborhood, and discover what it means to live the way of Jesus in the everyday moments of life.</p>
-    <div class="links-row"><a class="btn" href="{NX_APPLY}">Apply for DTS</a><a class="btn ghost" href="inquire/">Inquire</a><button class="btn ghost" type="button" data-survey>Am I ready?</button><button class="btn ghost" type="button" data-film="lH3BLHA6dhI">▶ Watch the DTS film</button></div>
+    <div class="links-row">{'<a class="btn" href="inquire/">Inquire</a>' if HIDE_APPLY else '<a class="btn" href="apply/">Apply for DTS</a><a class="btn ghost" href="inquire/">Inquire</a>'}<button class="btn ghost" type="button" data-survey>Am I ready?</button><button class="btn ghost" type="button" data-film="lH3BLHA6dhI">▶ Watch the DTS film</button></div>
   </div>
 </div></section>
 
@@ -1315,7 +1319,7 @@ dts = f'''
 <section class="pad fit5" style="background:var(--mist)"><div class="wrap fit-grid"><div class="rv"><span class="kick">Is this for you?</span><h2>You don’t need years of ministry experience.</h2></div>
   <div class="rv"><p class="lede">You do need a heart that’s ready to learn, a faith you’re willing to put into practice, and a desire to love people well.</p>
   <p>If you’re serious about following Jesus, exploring a call to ministry, or wanting to understand what it means to love your neighbor in practical, everyday ways, we’d love to hear from you.</p>
-  <p class="spots-line">{('Only ' + SPOTS + ' for this school. ') if SPOTS else ''}<a href="{NX_APPLY}">Apply now to reserve your spot →</a> <span class="or-inq">Not ready yet? <a href="inquire/">Send us an inquiry</a>.</span></p></div></div></section>
+  <p class="spots-line">{('Only ' + SPOTS + ' for this school. ') if SPOTS else ''}{'<a href="inquire/">Send us an inquiry and a DTS staff member will be in touch →</a>' if HIDE_APPLY else '<a href="apply/">Apply now to reserve your spot →</a> <span class="or-inq">Not ready yet? <a href="inquire/">Send us an inquiry</a>.</span>'}</p></div></div></section>
 
 {TESTI_SEC}
 
@@ -1329,7 +1333,7 @@ dts = f'''
   <div class="ready3">
     <button class="rcard rv" type="button" data-survey><small>01 · Reflect</small><b>Take the 3-minute check-in</b><span>Seven honest questions with a gentle, personal read on where you are.</span><em>Start →</em></button>
     <a class="rcard rv" href="{COACH}"><small>02 · Talk</small><b>Talk to a DTS coach</b><span>A real conversation with someone from our DTS staff. Ask anything, no pressure.</span><em>Email a coach →</em></a>
-    <a class="rcard rv solid" href="{NX_APPLY}"><small>03 · Apply</small><b>{('Apply for ' + NX['_s'].strftime('%B')) if NX else 'Apply for DTS'}</b><span>{('Applications are open for the ' + NX['_s'].strftime('%B ') + str(NX['_s'].day) + ', ' + str(NX['_s'].year) + ' school' + (', with ' + SPOTS + '.' if SPOTS else '.')) if NX else 'New school dates are coming soon. Get in touch and we’ll let you know.'}</span><em>Apply now →</em></a>
+    {READY_APPLY}
   </div>
   <p class="ready-foot rv">Want to see the place first? <a href="../volunteer/">Serve a shift on Ellis Street</a> or <a href="../teams/">come with a team</a>.</p>
 </div></section>
@@ -1823,7 +1827,7 @@ _dates = ('The next school runs %s.' % U(drange(NX['_s'], NX['_e']))) if NX else
 _spots = (' There are %d spots for this school.' % _sp) if _sp else ''
 _up = [U(drange(x['_s'], x['_e'])) for x in UPCOMING]
 E, DE, VE, OE, PH = U(EMAIL), U(DEMAIL), U(VEMAIL), U(OEMAIL), U(PHONE)
-L_APPLY, L_INQ, L_DTS = ('Apply for the DTS', 'dts/apply/'), ('Send an inquiry', 'dts/inquire/'), ('The DTS page', 'dts/')
+L_APPLY, L_INQ, L_DTS = (('Send an inquiry', 'dts/inquire/') if HIDE_APPLY else ('Apply for the DTS', 'dts/apply/')), ('Send an inquiry', 'dts/inquire/'), ('The DTS page', 'dts/')
 L_DMAIL, L_MAIL, L_CALL = ('Email ' + DE, 'mailto:' + DE), ('Email ' + E, 'mailto:' + E), ('Call ' + PH, TEL)
 KB = []
 def kb(topic, q, keys, a, links=(), phrases=()): KB.append({'t': topic, 'q': q, 'k': keys, 'a': a, 'l': [list(x) for x in links], 'p': list(phrases)})
