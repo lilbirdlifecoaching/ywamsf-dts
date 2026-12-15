@@ -1,3 +1,5 @@
+/* thank-you pages (e.g. /dts/inquire/thanks/) open inside the FormAssembly frame after a form is sent: show them on the whole page instead */
+try { if (window.top !== window && document.querySelector('[data-break-frame]')) window.top.location.href = location.href; } catch (e) {}
 /* safety net: if anything stops the scroll-reveal from starting, show every section after 3 s instead of leaving them hidden */
 setTimeout(function () { if (document.querySelector('.rv') && !document.querySelector('.rv.in')) [].forEach.call(document.querySelectorAll('.rv'), function (el) { el.classList.add('in'); }); }, 3000);
 /* YWAM 5 — shared interactions */

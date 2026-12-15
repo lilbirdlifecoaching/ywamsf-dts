@@ -1151,6 +1151,17 @@ open(os.path.join(OUT, 'newsletter', 'index.html'), 'w').write(page('Newsletter 
 for _dir, _body, _t in (('dts/apply', applyp, 'Apply for the DTS — YWAM San Francisco'), ('dts/inquire', inquirep, 'DTS Inquiry — YWAM San Francisco')):
     os.makedirs(os.path.join(OUT, _dir), exist_ok=True)
     open(os.path.join(OUT, _dir, 'index.html'), 'w').write(page(_t, 'dts', '../../', '../../../', _body))
+# Dec 15 2026: our own thank-you page for after an inquiry. FormAssembly → the inquiry form → Thank You page → "Redirect to a
+# web page" = https://ywamsanfrancisco.org/dts/inquire/thanks/. FormAssembly's own thank-you filled the whole frame with blue;
+# here only the message box has a blue outline. site5.js moves it out of the form frame onto the full page. Hidden from Google.
+INQ_THANKS = f'''<section class="pad thanks7" data-break-frame><div class="wrap"><div class="thanks-box rv">
+  <span class="kick">DTS · Inquiry</span><h1>Thanks for reaching <em>out.</em></h1>
+  <p class="lede">We’ve got your inquiry. A DTS staff member will be in touch soon to answer your questions.</p>
+  <p>In the meantime, you can email <a href="mailto:{DEMAIL}">{DEMAIL}</a> or call <a href="{TEL}">{PHONE}</a>.</p>
+  <div class="row"><a class="btn" href="../../">Back to the DTS page</a><a class="btn ghost" href="../../../volunteer/">Serve a shift on Ellis Street</a></div>
+</div></div></section>'''
+os.makedirs(os.path.join(OUT, 'dts/inquire/thanks'), exist_ok=True)
+open(os.path.join(OUT, 'dts/inquire/thanks', 'index.html'), 'w').write(page('Thanks for your inquiry — YWAM San Francisco', 'dts', '../../../', '../../../../', INQ_THANKS).replace(ROBOTS, '<meta name="robots" content="noindex">', 1))
 
 # ---------------------------------------------------------------- DTS (5 MONTH COURSE) — native page
 YT = 'lH3BLHA6dhI'
@@ -1792,7 +1803,7 @@ _POST_DATES = {r['path']: r['_d'].isoformat() for r in BLOG}
 _sm = []
 for _p in sorted({d for d, _, fs in os.walk(OUT) if 'index.html' in fs}):
     _rel = os.path.relpath(_p, OUT).replace(os.sep, '/'); _rel = '' if _rel == '.' else _rel + '/'
-    if _rel.startswith(('assets/', 'admin/')): continue
+    if _rel.startswith(('assets/', 'admin/')) or _rel.endswith('/thanks/'): continue
     _sm.append('<url><loc>%s</loc>%s</url>' % (BASE + _rel, ('<lastmod>%s</lastmod>' % _POST_DATES[_rel]) if _rel in _POST_DATES else ''))
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>\n' % ''.join(_sm))
 open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nDisallow: /admin/\n' + ''.join('Disallow: /ywam%d/\n' % _n for _n in range(0, 8)) + '\nSitemap: %ssitemap.xml\n' % BASE)

@@ -843,6 +843,7 @@ contact/index.html
 course/apply/index.html
 course/index.html
 course/inquire/index.html
+course/inquire/thanks/index.html
 credit-card-page-ri-monthly/index.html
 donate-credit-card/index.html
 donate/index.html
@@ -851,6 +852,7 @@ dts-inquiry-thank-you/index.html
 dts/apply/index.html
 dts/index.html
 dts/inquire/index.html
+dts/inquire/thanks/index.html
 ellis-room/index.html
 events/2016/11/12/rooted/index.html
 events/2016/3/16/calling-all-skaters-di/index.html
