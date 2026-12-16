@@ -21,7 +21,7 @@
     {
       "title": "The Ellis Room",
       "when": "Mon, Tue, Wed & Fri",
-      "time": "10:30–4:30",
+      "time": "Half day or all day",
       "days": [
         "MON",
         "TUE",
@@ -30,10 +30,12 @@
       ],
       "every": "every",
       "photo": "https://images.squarespace-cdn.com/content/v1/56e87b56d51cd42c04a4fd37/1771366341447-7MIV5OVDBE35181IZ7D8/image-asset.jpeg",
-      "description": "Create space for neighbors to access resources and community. Sit and talk with neighbors, serve coffee, facilitate showers and manage donations.",
+      "description": "Create space for neighbors to access resources and community. Sit and talk with neighbors, serve coffee, facilitate showers and manage donations. Come for a morning, an afternoon or the whole day.",
       "tags": [
         "Mon · Tue · Wed · Fri",
-        "10:30 am–4:30 pm"
+        "Morning: 10:20 am–1:30 pm",
+        "Afternoon: 1:30–4:30 pm",
+        "All day: 10:20 am–4:30 pm"
       ],
       "colour": "#465361",
       "signup_url": "https://calendly.com/ywamsf/ellisroom"
