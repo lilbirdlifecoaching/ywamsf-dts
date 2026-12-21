@@ -1,16 +1,16 @@
 {
  "site": "https://ywamsanfrancisco.org/",
- "at": "2026-12-15T10:23:13.427Z",
- "avg": 90,
+ "at": "2026-12-21T21:21:45.617Z",
+ "avg": 94,
  "rows": [
   {
    "page": "/",
    "score": 91,
-   "lcp": 3458.5012000000006,
-   "cls": 0.032599666710509415,
+   "lcp": 3469.9549,
+   "cls": 0.03860919030611598,
    "tbt": 0,
-   "fcp": 1526.6855,
-   "bytes": 2880149,
+   "fcp": 1564.7397,
+   "bytes": 2880452,
    "lcpEl": "",
    "big": [
     "/assets/uploads/ig-02.jpg 203 KB",
@@ -18,17 +18,19 @@
     "/assets/uploads/ig-06.jpg 180 KB"
    ],
    "tips": [
-    "Serve images in next-gen formats (~450ms)"
+    "Defer offscreen images (~1.1s)",
+    "Serve images in next-gen formats (~450ms)",
+    "Reduce unused CSS (~300ms)"
    ]
   },
   {
    "page": "/about/",
-   "score": 90,
-   "lcp": 1524.2689,
-   "cls": 0.20785156196006463,
+   "score": 89,
+   "lcp": 1562.4403000000002,
+   "cls": 0.20754345257931434,
    "tbt": 0,
-   "fcp": 1524.2689,
-   "bytes": 168675,
+   "fcp": 1562.4403000000002,
+   "bytes": 168954,
    "lcpEl": "",
    "big": [
     "/assets/site5.css 40 KB",
@@ -39,12 +41,12 @@
   },
   {
    "page": "/about/people/",
-   "score": 94,
-   "lcp": 3032.15575,
-   "cls": 0.02202667678136549,
+   "score": 92,
+   "lcp": 3230.4581999999996,
+   "cls": 0.02203989136149881,
    "tbt": 0,
-   "fcp": 1524.5108999999998,
-   "bytes": 596568,
+   "fcp": 1624.4255,
+   "bytes": 596814,
    "lcpEl": "",
    "big": [
     "/assets/uploads/wfull/board-tim-svoboda.webp 147 KB",
@@ -55,12 +57,12 @@
   },
   {
    "page": "/about/news/",
-   "score": 77,
-   "lcp": 4754.763650000001,
-   "cls": 0.0003369717933995712,
+   "score": 84,
+   "lcp": 4490.825375,
+   "cls": 0.021405591515099617,
    "tbt": 0,
-   "fcp": 2982.83435,
-   "bytes": 992539,
+   "fcp": 1610.5034999999996,
+   "bytes": 992855,
    "lcpEl": "",
    "big": [
     "/assets/sq/w960/b9c60277793b6652.webp 190 KB",
@@ -74,11 +76,11 @@
   {
    "page": "/about/resources/",
    "score": 99,
-   "lcp": 1524.9706999999999,
-   "cls": 0.041840258242617,
+   "lcp": 1563.1138,
+   "cls": 0.04188017498782626,
    "tbt": 0,
-   "fcp": 1524.9706999999999,
-   "bytes": 167853,
+   "fcp": 1563.1138,
+   "bytes": 167979,
    "lcpEl": "",
    "big": [
     "/assets/site5.css 40 KB",
@@ -89,12 +91,12 @@
   },
   {
    "page": "/blog/",
-   "score": 90,
-   "lcp": 3158.2104000000004,
-   "cls": 0.022729988970200753,
+   "score": 91,
+   "lcp": 3377.1304,
+   "cls": 0.023016267415074648,
    "tbt": 0,
-   "fcp": 2434.40205,
-   "bytes": 719906,
+   "fcp": 1620.8573,
+   "bytes": 720303,
    "lcpEl": "",
    "big": [
     "/assets/uploads/w960/blog-dts-j1-2028.webp 126 KB",
@@ -106,11 +108,11 @@
   {
    "page": "/blog/2026/1/19/church-that-shows-up/",
    "score": 92,
-   "lcp": 2106.0117,
+   "lcp": 2119.5471000000002,
    "cls": 0.16422276439680009,
    "tbt": 0,
-   "fcp": 1523.4254,
-   "bytes": 502588,
+   "fcp": 1564.8550000000002,
+   "bytes": 502887,
    "lcpEl": "",
    "big": [
     "/assets/uploads/w960/blog-img_0465-f506c8.webp 121 KB",
@@ -121,17 +123,17 @@
   },
   {
    "page": "/contact/",
-   "score": 82,
-   "lcp": 3631.0793999999996,
-   "cls": 0.12275186326963461,
-   "tbt": 0,
-   "fcp": 2735.76635,
-   "bytes": 787102,
+   "score": 87,
+   "lcp": 3470.05965,
+   "cls": 0.12241489147623504,
+   "tbt": 1.5,
+   "fcp": 1563.4339,
+   "bytes": 779325,
    "lcpEl": "",
    "big": [
     "/assets/sq/w960/cf1257c88cc08cb7.webp 149 KB",
-    "https://maps.googleapis.com/maps-api-v3/api/js/67/4d/places.js 99 KB",
-    "https://maps.googleapis.com/maps-api-v3/api/js/67/4d/main.js 85 KB"
+    "https://maps.googleapis.com/maps-api-v3/api/js/67/5c/places.js 101 KB",
+    "https://maps.googleapis.com/maps-api-v3/api/js/67/5c/main.js 85 KB"
    ],
    "tips": [
     "Properly size images (~460ms)"
@@ -139,12 +141,12 @@
   },
   {
    "page": "/dts/",
-   "score": 93,
-   "lcp": 3108.1033500000003,
+   "score": 99,
+   "lcp": 1819.7475,
    "cls": 0.02289342739942948,
    "tbt": 0,
-   "fcp": 1674.8223999999998,
-   "bytes": 976814,
+   "fcp": 1712.9902499999998,
+   "bytes": 977098,
    "lcpEl": "",
    "big": [
     "/assets/img/w960/dts-dinner-7.webp 203 KB",
@@ -155,44 +157,44 @@
   },
   {
    "page": "/dts/apply/",
-   "score": 100,
-   "lcp": 1522.5103000000001,
+   "score": 99,
+   "lcp": 1566.5845,
    "cls": 0.021436644715415197,
    "tbt": 0,
-   "fcp": 1522.5103000000001,
-   "bytes": 149166,
+   "fcp": 1566.5845,
+   "bytes": 149564,
    "lcpEl": "",
    "big": [
     "/assets/site5.css 40 KB",
-    "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2 35 KB",
+    "https://fonts.gstatic.com/l/font 35 KB",
     "https://fonts.gstatic.com/s/librecaslontext/v5/DdT678IGsGw1aF1JU10PUbTvNNaDMfq95-BDGjG2u9s.woff2 19 KB"
    ],
    "tips": []
   },
   {
    "page": "/dts/inquire/",
-   "score": 93,
-   "lcp": 2578.5131,
-   "cls": 0.0238155985830719,
+   "score": 99,
+   "lcp": 1565.4824,
+   "cls": 0.025488367110238195,
    "tbt": 0,
-   "fcp": 2578.5131,
-   "bytes": 1034207,
+   "fcp": 1565.4824,
+   "bytes": 1073295,
    "lcpEl": "",
    "big": [
-    "https://www.gstatic.com/recaptcha/releases/iIMlVqyIGPIhVKfa-y7tyNNN/recaptcha__en.js 358 KB",
-    "https://www.googletagmanager.com/gtm.js 125 KB",
+    "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js 360 KB",
+    "https://www.googletagmanager.com/gtm.js 126 KB",
     "https://www.tfaforms.com/wForms/3.11/js/wforms.js 87 KB"
    ],
    "tips": []
   },
   {
    "page": "/ellis-room/",
-   "score": 89,
-   "lcp": 2981.94625,
-   "cls": 0.001751787833917615,
-   "tbt": 9,
-   "fcp": 2981.94625,
-   "bytes": 835863,
+   "score": 99,
+   "lcp": 1591.4905999999999,
+   "cls": 0.021697168244285754,
+   "tbt": 0,
+   "fcp": 1591.4905999999999,
+   "bytes": 836143,
    "lcpEl": "",
    "big": [
     "/assets/sq/w960/a1e72c79caf8d489.webp 171 KB",
@@ -203,12 +205,12 @@
   },
   {
    "page": "/give/",
-   "score": 93,
-   "lcp": 2657.240925,
-   "cls": 0.0005672560744886164,
+   "score": 96,
+   "lcp": 2719.0446,
+   "cls": 0.020512636484856756,
    "tbt": 0,
-   "fcp": 2582.2311,
-   "bytes": 447887,
+   "fcp": 1580.384,
+   "bytes": 448039,
    "lcpEl": "",
    "big": [
     "/assets/sq/w960/a1e72c79caf8d489.webp 171 KB",
@@ -216,33 +218,36 @@
     "/assets/site5.css 40 KB"
    ],
    "tips": [
-    "Properly size images (~450ms)"
+    "Properly size images (~450ms)",
+    "Reduce unused CSS (~300ms)"
    ]
   },
   {
    "page": "/join-staff/",
-   "score": 91,
-   "lcp": 3455.9697999999994,
+   "score": 95,
+   "lcp": 2869.0974000000006,
    "cls": 0.04669828810393928,
    "tbt": 0,
-   "fcp": 1523.3642999999997,
-   "bytes": 500646,
+   "fcp": 1562.3848000000003,
+   "bytes": 501070,
    "lcpEl": "",
    "big": [
-    "/assets/img/wfull/vow-god.webp 178 KB",
+    "/assets/img/wfull/vow-god.webp 177 KB",
     "/assets/img/w960/join-header-7.webp 147 KB",
     "/assets/site5.css 40 KB"
    ],
-   "tips": []
+   "tips": [
+    "Properly size images (~300ms)"
+   ]
   },
   {
    "page": "/teams/",
-   "score": 84,
-   "lcp": 3077.5625,
-   "cls": 0.1388652967139103,
+   "score": 93,
+   "lcp": 3120.8278000000005,
+   "cls": 0.054412967848577944,
    "tbt": 0,
-   "fcp": 2777.5000999999993,
-   "bytes": 645750,
+   "fcp": 1606.3764,
+   "bytes": 646069,
    "lcpEl": "",
    "big": [
     "/assets/img/w960/team-serve-7.webp 174 KB",
@@ -253,12 +258,12 @@
   },
   {
    "page": "/volunteer/",
-   "score": 90,
-   "lcp": 3045.229675,
+   "score": 93,
+   "lcp": 3169.5824000000002,
    "cls": 0.04555970681096763,
    "tbt": 0,
-   "fcp": 2670.2213,
-   "bytes": 1019976,
+   "fcp": 1563.6013999999998,
+   "bytes": 1020207,
    "lcpEl": "",
    "big": [
     "/assets/sq/w960/cf1257c88cc08cb7.webp 149 KB",
@@ -269,15 +274,15 @@
   },
   {
    "page": "/newsletter/",
-   "score": 87,
-   "lcp": 2585.3405500000003,
-   "cls": 0.15629522948090738,
+   "score": 99,
+   "lcp": 1568.7727,
+   "cls": 0.05460028694324027,
    "tbt": 0,
-   "fcp": 2585.3405500000003,
-   "bytes": 994046,
+   "fcp": 1568.7727,
+   "bytes": 996707,
    "lcpEl": "",
    "big": [
-    "https://www.gstatic.com/recaptcha/releases/iIMlVqyIGPIhVKfa-y7tyNNN/recaptcha__en.js 358 KB",
+    "https://www.gstatic.com/recaptcha/releases/HzvUlBBhftrPtgXS-eyBM8Au/recaptcha__en.js 359 KB",
     "https://www.googletagmanager.com/gtm.js 125 KB",
     "https://www.tfaforms.com/wForms/3.11/js/wforms.js 87 KB"
    ],
@@ -285,16 +290,16 @@
   },
   {
    "page": "/privacy/",
-   "score": 92,
-   "lcp": 2729.92565,
+   "score": 99,
+   "lcp": 1561.963,
    "cls": 0.020123137924972313,
    "tbt": 0,
-   "fcp": 2729.92565,
-   "bytes": 150860,
+   "fcp": 1561.963,
+   "bytes": 150982,
    "lcpEl": "",
    "big": [
     "/assets/site5.css 40 KB",
-    "https://fonts.gstatic.com/l/font 35 KB",
+    "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WlhyyTh89Y.woff2 35 KB",
     "https://fonts.gstatic.com/s/librecaslontext/v5/DdT678IGsGw1aF1JU10PUbTvNNaDMfq95-BDGjG2u9s.woff2 19 KB"
    ],
    "tips": []
