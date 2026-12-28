@@ -577,7 +577,7 @@ setTimeout(function () { if (document.querySelector('.rv') && !document.querySel
     if (typeof window.gtag !== 'function') return;
     var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
     var h = a.href, ev = null;
-    if (/calendly\.com|replit\.app|mbi\.my\.site\.com/.test(h)) ev = 'volunteer_signup_click';
+    if (/calendly\.com|replit\.app|mbi\.my\.site\.com|booking\.ywamsanfrancisco\.org/.test(h)) ev = 'volunteer_signup_click';
     else if (/clickandpledge|\/give\/?(#|$)/.test(h)) ev = 'give_click';
     else if (/tfaforms\.com|\/dts\/apply\/?$/.test(h)) ev = 'dts_apply_click';
     else if (/^mailto:|^tel:/.test(a.getAttribute('href') || '')) ev = 'contact_click';
